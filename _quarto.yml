@@ -117,22 +117,25 @@ website:
           - attention_cross.ipynb
           - attention_masked.ipynb
           - attention_multihead.ipynb
-          - BertVis.ipynb
+          # - BertVis.ipynb
         - section: transformers.ipynb
           contents:
           - transformers_encoder.ipynb
           - transformers_decoder.ipynb
           - transformers_encoderdecoder.ipynb
           # - transformers_others.ipynb
-          - transformers_decoding.ipynb
-        - section: llms.ipynb
-          contents: 
           - llms_pretraining.ipynb
+        # - section: training_llms.ipynb
+        #   contents:
+        #   - midtraining.ipynb
+        #   - 
+        - section: llms_post_overview.ipynb
+          contents:
           - llms_finetuning.ipynb
-          - llms_rlhf.ipynb
-          - rlhf.ipynb
           - preference_optimization.ipynb
+          - llms_rlhf.ipynb
           - training_overview.ipynb
+          - reasoning.ipynb
         # - unsupervised.md
         # - section: diffusion.ipynb
         #   contents: 

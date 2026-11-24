@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>2. Post-Training: Instruction / Supervised Fine-Tuning</title>
+<title>Instruction / Supervised Fine-Tuning (SFT)</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -103,6 +103,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="style.css">
 </head>
@@ -241,7 +270,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./llms.html">Post-Training, Chatbots and Agents</a></li><li class="breadcrumb-item"><a href="./llms_finetuning.html">2. Post-Training: Instruction / Supervised Fine-Tuning</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./llms_post_overview.html">Post-Training</a></li><li class="breadcrumb-item"><a href="./llms_finetuning.html">Instruction / Supervised Fine-Tuning (SFT)</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -527,12 +556,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Multi-Head Attention</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./BertVis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Visualization of BERT Attention Mechanisms</span></a>
-  </div>
-</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -564,16 +587,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./transformers_decoding.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">The Illustrated Transformer</span></a>
+  <a href="./llms_pretraining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pre-training</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./llms.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Post-Training, Chatbots and Agents</span></a>
+            <a href="./llms_post_overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Post-Training</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -581,38 +604,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./llms_pretraining.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1. Pretraining</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./llms_finetuning.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">2. Post-Training: Instruction / Supervised Fine-Tuning</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./llms_rlhf.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3. Post-Training: Reinforcement Learning</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./rlhf.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Reinforcement Learning with Human Feedback (RLHF)</span></a>
+ <span class="menu-text">Instruction / Supervised Fine-Tuning (SFT)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./preference_optimization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Preference Optimization</span></a>
+ <span class="menu-text">Proximal Policy Optimization (PPO)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./llms_rlhf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Direct Preference Optimization (DPO)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./training_overview.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Training Overview</span></a>
+ <span class="menu-text">Reinforcemnt Learning with Verifiable Rewards (RLVR)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reasoning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reasoning Models</span></a>
   </div>
 </li>
       </ul>
@@ -627,23 +644,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#conversations-data" id="toc-conversations-data" class="nav-link active" data-scroll-target="#conversations-data">2.1. Conversations Data</a></li>
+  <li><a href="#conversations-data" id="toc-conversations-data" class="nav-link active" data-scroll-target="#conversations-data">Conversations Data</a></li>
+  <li><a href="#loss-function-for-sft" id="toc-loss-function-for-sft" class="nav-link" data-scroll-target="#loss-function-for-sft">Loss Function for SFT</a></li>
   <li><a href="#chat-templates-and-the-structure-of-instructions" id="toc-chat-templates-and-the-structure-of-instructions" class="nav-link" data-scroll-target="#chat-templates-and-the-structure-of-instructions">Chat Templates and the Structure of Instructions</a></li>
+  <li><a href="#best-practices-for-instruction-tuning" id="toc-best-practices-for-instruction-tuning" class="nav-link" data-scroll-target="#best-practices-for-instruction-tuning">Best Practices for Instruction Tuning</a></li>
+  <li><a href="#implementation-details" id="toc-implementation-details" class="nav-link" data-scroll-target="#implementation-details">Implementation Details</a></li>
   <li><a href="#hallucinations-tool-use-and-memory" id="toc-hallucinations-tool-use-and-memory" class="nav-link" data-scroll-target="#hallucinations-tool-use-and-memory">2.2. Hallucinations, Tool Use, and Memory</a></li>
   <li><a href="#using-tools-to-reduce-hallucinations" id="toc-using-tools-to-reduce-hallucinations" class="nav-link" data-scroll-target="#using-tools-to-reduce-hallucinations">2.3. Using Tools to Reduce Hallucinations</a></li>
   <li><a href="#knowledge-of-self" id="toc-knowledge-of-self" class="nav-link" data-scroll-target="#knowledge-of-self">2.4. Knowledge of Self</a></li>
   <li><a href="#models-need-tokens-to-think" id="toc-models-need-tokens-to-think" class="nav-link" data-scroll-target="#models-need-tokens-to-think">2.5. Models Need Tokens to Think</a></li>
-  <li><a href="#best-practices-for-instruction-tuning" id="toc-best-practices-for-instruction-tuning" class="nav-link" data-scroll-target="#best-practices-for-instruction-tuning">Best Practices for Instruction Tuning</a></li>
-  <li><a href="#implementation-details" id="toc-implementation-details" class="nav-link" data-scroll-target="#implementation-details">Implementation Details</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./llms.html">Post-Training, Chatbots and Agents</a></li><li class="breadcrumb-item"><a href="./llms_finetuning.html">2. Post-Training: Instruction / Supervised Fine-Tuning</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./llms_post_overview.html">Post-Training</a></li><li class="breadcrumb-item"><a href="./llms_finetuning.html">Instruction / Supervised Fine-Tuning (SFT)</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">2. Post-Training: Instruction / Supervised Fine-Tuning</h1>
+<h1 class="title">Instruction / Supervised Fine-Tuning (SFT)</h1>
 </div>
 
 
@@ -676,7 +694,7 @@ plush giraffe → </code></pre>
 <p><mark>For example, given the prompt “What is the capital of France?”, a base model might continue with “What is the capital of Germany? What is the capital of Italy?…” — simply extending the pattern of questions — while an instruction-tuned model would respond with “The capital of France is Paris.”</mark></p>
 <p>Since its discovery, instruction fine-tuning, also called colloquially just instruction tuning, is the simplest method for adapting language models to a desired task distribution. It serves as the foundation for RLHF by preparing the model for a format of instructions that is known as question-answering, and it is the first tool used by those attempting to apply modern techniques to new domains. Without a basic level of instruction-following abilities, most of the pipelines we discuss in this book—from preference data collection to online RLHF optimization—cannot be performed.</p>
 <section id="conversations-data" class="level2">
-<h2 class="anchored" data-anchor-id="conversations-data">2.1. Conversations Data</h2>
+<h2 class="anchored" data-anchor-id="conversations-data">Conversations Data</h2>
 <p>Once the base model is trained on internet data, the next step is <strong>post-training</strong>. This is where we replace the internet dataset with <strong>human/assistant conversations</strong> to make the model more conversational and useful.</p>
 <ul>
 <li><p>Pre-training takes months, but post-training is much faster. It can take as little as a few hours.</p></li>
@@ -694,6 +712,16 @@ plush giraffe → </code></pre>
 </ul>
 <p>To visualize this, go to <a href="https://tiktokenizer.vercel.app/">tiktokenizer</a>.</p>
 <p>One such post-training dataset is <a href="https://huggingface.co/datasets/OpenAssistant/oasst1">OASST1</a>. Early post-training datasets were hand-curated by humans. Now, models like <a href="https://github.com/thunlp/UltraChat">UltraChat</a> can generate synthetic conversations, allowing models to improve without as much human input. You can visualize these mostly synthetic datasets <a href="https://atlas.nomic.ai/map/0ce65783-c3a9-40b5-895d-384933f50081/a7b46301-022f-45d8-bbf4-98107eabdbac">here</a>.</p>
+</section>
+<section id="loss-function-for-sft" class="level2">
+<h2 class="anchored" data-anchor-id="loss-function-for-sft">Loss Function for SFT</h2>
+<p>Recall that the loss function for a base model is based on negative log-likelihood, where the likelihood is computed over the predicted next token given the previous tokens.</p>
+<p><span class="math display">\[ \mathcal{L} = -\sum_{t=1}^{T} \log P_\theta(x_t | x_{&lt;t}) \]</span></p>
+<p>Where <span class="math inline">\(P_\theta\)</span> is the model’s predicted probability distribution over the vocabulary for the next token <span class="math inline">\(x_t\)</span> given the previous tokens <span class="math inline">\(x_{&lt;t}\)</span>.</p>
+<p>Now that we have a dataset of conversations, we can use the same cross-entropy loss to fine-tune the model on this new data. The model will learn to predict the next token in a conversation given the previous tokens, which includes both user inputs and assistant responses.</p>
+<p><span class="math display">\[ \mathcal{L}_{SFT} = -\sum_{t=1}^{T} \log P_\theta(x_t | x_{&lt;t}, c) \]</span></p>
+<p>Where <span class="math inline">\(c\)</span> represents the context of the conversation, which includes the user input and any previous assistant responses.</p>
+<p>This loss function encourages the model to generate responses that are coherent and contextually appropriate, improving its ability to follow instructions and engage in meaningful dialogue.</p>
 </section>
 <section id="chat-templates-and-the-structure-of-instructions" class="level2">
 <h2 class="anchored" data-anchor-id="chat-templates-and-the-structure-of-instructions">Chat Templates and the Structure of Instructions</h2>
@@ -767,6 +795,28 @@ Are you sure about that?&lt;|im_end|&gt;
 <p>In the open ecosystem, the standard method for applying the chat template to a list of messages uses a Jinja snippet stored in the tokenizer configuration, as <code>apply_chat_template</code>.</p>
 <p>The above chat template is a derivative of OpenAI’s Chat Markup Language (ChatML), which was an early attempt to standardize message formatting. Now, OpenAI and other model providers use a hierarchical system where the user can configure a system message, yet there are higher-level instructions that may or may not be revealed to the user [6].</p>
 </section>
+<section id="best-practices-for-instruction-tuning" class="level2">
+<h2 class="anchored" data-anchor-id="best-practices-for-instruction-tuning">Best Practices for Instruction Tuning</h2>
+<p>Instruction tuning as the foundation of post-training and creating helpful language models is well-established. There are many ways to achieve successful instruction tuning. For example, efficient fine-tuning with quantization of some model parameters makes training very accessible [8]. Also, in narrow domains such as chat alignment, i.e., without harder skills such as math or code, small, focused datasets can achieve strong performance [9].</p>
+<p>Soon after the release of ChatGPT, human datasets with as few as 10K samples such as No Robots were state-of-the-art [10]. Years later, large-scale synthetic datasets work best [11] on most tasks.</p>
+<p>A few principles remain:</p>
+<ul>
+<li><p>High-quality data is key to performance. The completions are what the model actually learns from (in many cases the prompts are not predicted over so the model does not learn to predict prompts).</p></li>
+<li><p>Around 1M prompts can be used to create a model capable of excellent RLHF and post-training. Further scaling can still help, but returns diminish quickly.</p></li>
+<li><p>The best prompts are those in a similar distribution to downstream tasks of interest.</p></li>
+<li><p>If multiple stages of training are done after instruction tuning, the models can recover from some noise in the instruction-tuning data. Crafting the overall optimization is more important than fixating on each individual stage.</p></li>
+</ul>
+</section>
+<section id="implementation-details" class="level2">
+<h2 class="anchored" data-anchor-id="implementation-details">Implementation Details</h2>
+<p>While the loss function is the same as that used in pretraining, there are a few key implementation details that differ from the setting used for pretraining. Many practices, such as deciding on the types of parallelism used to shard models across many GPUs, are the same as pretraining, but the total number of machines used is often lower (for the first technical change listed below):</p>
+<ul>
+<li><p>Smaller batch sizes: Compared to pretraining, instruction tuning (and other post-training techniques such as preference fine-tuning) use substantially smaller batch sizes to optimize well on a narrower data distribution while preserving the model’s generalization from pretraining. For example, OLMo 2 uses a batch size of 1024 packed-rows for the 7B and 2048 for the 13B pretraining, where these models have a total context length of 4096 tokens, and each row in the batch is a combination of documents that fills the sequence length. For post-training, both these models only use a batch size of 256 prompts [12], without filling to the full sequence length (for far fewer non-masked tokens per batch). The smaller batch sizes mean that these training jobs cannot be sharded across as many devices as during pretraining – in practice, distributed training setups have minimum per-device batch sizes, so if you’re trying to retain a smaller global batch size for SFT you can use cumulatively fewer GPUs. In practice the batch size forcing a smaller concurrent GPU allotment per training job is not a limiting factor because the training token counts for SFT are much smaller than in pretraining, and training for multiple seeds is needed in post-training to obtain the best final performance.</p></li>
+<li><p>Prompt masking: When pretraining, every token in the batch is predicted autoregressively and the loss is then applied to them. For instruction tuning, the prompt tokens are masked out so the model isn’t learning to accurately predict user queries – just responses. The same applies to other post-training algorithms.</p></li>
+<li><p>Multi-turn masking: For multi-turn conversations, there are two common masking choices. (1) Final-turn only: only the tokens in the final assistant turn are included in the loss, while all earlier context (including earlier assistant turns) is masked. Long conversations can still be “unrolled” into multiple training samples: for a conversation of 𝑁 turns, each example predicts one assistant response while masking all prior context and excluding any future turns. (2) Mask user turns only: all user turns are masked, but every assistant turn is included in the loss. You can still unroll in this setting if you want more (shorter) training examples, but the key difference is that intermediate assistant replies are trained on directly. Same loss function as pretraining: Instruction tuning uses the same autoregressive loss function used in pretraining language models, but with substantially different data and masking (training only on full sequences, whereas pretraining documents can be split across batches), etc.</p></li>
+<li><p>Learning rate: SFT typically uses a learning rate one to two orders of magnitude smaller than pretraining to best manage the different optimization dynamics (smaller datasets, smaller batches, and a strong pretrained initialization all favor more conservative updates). For example, OLMo 2 uses a peak learning rate of 3 ×10−4 for pretraining but 1 ×10−5 for SFT [12]. Olmo 3 uses a higher SFT learning rate of 5-8 ×10−5 [13], in part because its training infrastructure uses sequence packing, which fits multiple examples into each training sequence and increases the effective batch size measured in useful tokens. Larger batches produce lower-variance gradient estimates, which in turn supports a higher learning rate without destabilizing training – a relationship known as the linear scaling rule. The learning rate is commonly warmed up over a small fraction of training steps before decaying linearly. In practice, teams often sweep over multiple learning rates and select the best checkpoint on a held-out evaluation suite [13].</p></li>
+</ul>
+</section>
 <section id="hallucinations-tool-use-and-memory" class="level2">
 <h2 class="anchored" data-anchor-id="hallucinations-tool-use-and-memory">2.2. Hallucinations, Tool Use, and Memory</h2>
 <p>One major issue with LLMs is <strong>hallucination</strong>, where the model confidently generates incorrect or made-up information.</p>
@@ -830,28 +880,6 @@ Are you sure about that?&lt;|im_end|&gt;
 <li><p>The model <strong>breaks down the problem into smaller steps</strong>. Since there are finite layers in the model, one token output cannot be processed indefinitely. Breaking down the problem into smaller steps allows the model to process the problem in a way that is more likely to yield the correct answer.</p></li>
 </ul>
 <p>For <strong>math and logic tasks</strong>, it’s best to ask the model to <strong>use external tools</strong> rather than relying on its own reasoning.</p>
-</section>
-<section id="best-practices-for-instruction-tuning" class="level2">
-<h2 class="anchored" data-anchor-id="best-practices-for-instruction-tuning">Best Practices for Instruction Tuning</h2>
-<p>Instruction tuning as the foundation of post-training and creating helpful language models is well-established. There are many ways to achieve successful instruction tuning. For example, efficient fine-tuning with quantization of some model parameters makes training very accessible [8]. Also, in narrow domains such as chat alignment, i.e., without harder skills such as math or code, small, focused datasets can achieve strong performance [9].</p>
-<p>Soon after the release of ChatGPT, human datasets with as few as 10K samples such as No Robots were state-of-the-art [10]. Years later, large-scale synthetic datasets work best [11] on most tasks.</p>
-<p>A few principles remain:</p>
-<ul>
-<li>High-quality data is key to performance. The completions are what the model actually learns from (in many cases the prompts are not predicted over so the model does not learn to predict prompts).</li>
-<li>Around 1M prompts can be used to create a model capable of excellent RLHF and post-training. Further scaling can still help, but returns diminish quickly.</li>
-<li>The best prompts are those in a similar distribution to downstream tasks of interest.</li>
-<li>If multiple stages of training are done after instruction tuning, the models can recover from some noise in the instruction-tuning data. Crafting the overall optimization is more important than fixating on each individual stage.</li>
-</ul>
-</section>
-<section id="implementation-details" class="level2">
-<h2 class="anchored" data-anchor-id="implementation-details">Implementation Details</h2>
-<p>While the loss function is the same as that used in pretraining, there are a few key implementation details that differ from the setting used for pretraining. Many practices, such as deciding on the types of parallelism used to shard models across many GPUs, are the same as pretraining, but the total number of machines used is often lower (for the first technical change listed below):</p>
-<ul>
-<li><p>Smaller batch sizes: Compared to pretraining, instruction tuning (and other post-training techniques such as preference fine-tuning) use substantially smaller batch sizes to optimize well on a narrower data distribution while preserving the model’s generalization from pretraining. For example, OLMo 2 uses a batch size of 1024 packed-rows for the 7B and 2048 for the 13B pretraining, where these models have a total context length of 4096 tokens, and each row in the batch is a combination of documents that fills the sequence length. For post-training, both these models only use a batch size of 256 prompts [12], without filling to the full sequence length (for far fewer non-masked tokens per batch). The smaller batch sizes mean that these training jobs cannot be sharded across as many devices as during pretraining – in practice, distributed training setups have minimum per-device batch sizes, so if you’re trying to retain a smaller global batch size for SFT you can use cumulatively fewer GPUs. In practice the batch size forcing a smaller concurrent GPU allotment per training job is not a limiting factor because the training token counts for SFT are much smaller than in pretraining, and training for multiple seeds is needed in post-training to obtain the best final performance.</p></li>
-<li><p>Prompt masking: When pretraining, every token in the batch is predicted autoregressively and the loss is then applied to them. For instruction tuning, the prompt tokens are masked out so the model isn’t learning to accurately predict user queries – just responses. The same applies to other post-training algorithms.</p></li>
-<li><p>Multi-turn masking: For multi-turn conversations, there are two common masking choices. (1) Final-turn only: only the tokens in the final assistant turn are included in the loss, while all earlier context (including earlier assistant turns) is masked. Long conversations can still be “unrolled” into multiple training samples: for a conversation of 𝑁 turns, each example predicts one assistant response while masking all prior context and excluding any future turns. (2) Mask user turns only: all user turns are masked, but every assistant turn is included in the loss. You can still unroll in this setting if you want more (shorter) training examples, but the key difference is that intermediate assistant replies are trained on directly. Same loss function as pretraining: Instruction tuning uses the same autoregressive loss function used in pretraining language models, but with substantially different data and masking (training only on full sequences, whereas pretraining documents can be split across batches), etc.</p></li>
-<li><p>Learning rate: SFT typically uses a learning rate one to two orders of magnitude smaller than pretraining to best manage the different optimization dynamics (smaller datasets, smaller batches, and a strong pretrained initialization all favor more conservative updates). For example, OLMo 2 uses a peak learning rate of 3 ×10−4 for pretraining but 1 ×10−5 for SFT [12]. Olmo 3 uses a higher SFT learning rate of 5-8 ×10−5 [13], in part because its training infrastructure uses sequence packing, which fits multiple examples into each training sequence and increases the effective batch size measured in useful tokens. Larger batches produce lower-variance gradient estimates, which in turn supports a higher learning rate without destabilizing training – a relationship known as the linear scaling rule. The learning rate is commonly warmed up over a small fraction of training steps before decaying linearly. In practice, teams often sweep over multiple learning rates and select the best checkpoint on a held-out evaluation suite [13].</p></li>
-</ul>
 
 
 </section>
