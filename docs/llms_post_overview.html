@@ -598,6 +598,18 @@ window.Quarto = {
  <span class="menu-text">Reasoning Models</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./openai_api.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><code>openAI</code> API</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./openai_agents.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LLM Tools</span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -1163,6 +1175,54 @@ D_{\text{optimal}} \approx 20N
 </section>
 <section id="gpt-4" class="level2">
 <h2 class="anchored" data-anchor-id="gpt-4">2023 - GPT-4</h2>
+<p><em><a href="https://arxiv.org/abs/2303.08774">GPT-4 Technical Report</a></em> OpenAI — March 2023.</p>
+<p>Key contributions:</p>
+<ul>
+<li><p>Scaled to 1 trillion parameters (GPT-4-T) and 175 billion parameters (GPT-4-S).</p></li>
+<li><p>Predictable scaling: demonstrated that peformance of very large models can be predicted from smaller models. The authors fitted a power-law relationship between model size and performance on a variety of benchmarks.</p></li>
+</ul>
+<p><span class="math display">\[ L(C) = a C^{b} + c\]</span></p>
+<p>where C is training compute in FLOPs, and a, b, c are fitted constants. c represents the irreducible loss due to inherent uncertainty in language modeling.</p>
+<ul>
+<li><p>Demonstrated multimodal capabilities, allowing the model to process both text and images.</p></li>
+<li><p>Human level performance on a variety of professional and academic benchmarks, including passing the bar exam and scoring well on AP exams:</p></li>
+</ul>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Benchmark</th>
+<th>GPT-4 Score</th>
+<th>Human Median Score</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Uniform Bar Exam</td>
+<td>298</td>
+<td>282</td>
+</tr>
+<tr class="even">
+<td>AP Calculus BC</td>
+<td>5</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>SAT Math Level 2</td>
+<td>800</td>
+<td>690</td>
+</tr>
+<tr class="even">
+<td>GRE Verbal</td>
+<td>163</td>
+<td>151</td>
+</tr>
+<tr class="odd">
+<td>GRE Quantitative</td>
+<td>170</td>
+<td>158</td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="o1-and-reasoning-models" class="level2">
 <h2 class="anchored" data-anchor-id="o1-and-reasoning-models">2024 - o1 and Reasoning Models</h2>

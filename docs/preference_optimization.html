@@ -569,6 +569,18 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Reasoning Models</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./openai_api.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><code>openAI</code> API</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./openai_agents.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Function Calling, Tools Usage and Agents</span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -611,13 +623,29 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>PPO is a reinforcement learning algorithm that improves a language model by rewarding desirable responses while preventing the model from changing too drastically in any single training step.</p>
+<p>The basic process is:</p>
+<ol type="1">
+<li><p>Give the language model a prompt.</p></li>
+<li><p>Let the model generate a response.</p></li>
+<li><p>Evaluate the response using a reward function or a reward model.</p></li>
+<li><p>Increase the probability of generating high-reward responses and decrease the probability of generating low-reward responses.</p></li>
+<li><p>Constrain the magnitude of the policy update to maintain training stability.</p></li>
+</ol>
+<p><strong>Prompt -&gt; Language Model -&gt; Response -&gt; Reward Function -&gt; Policy Update</strong></p>
+<p>The key innovation of PPO is clipping: it limits the incentive to make excessively large changes to the probability of an action during a policy update.</p>
+<p>For example, suppose the model generates a good response that initially has a low probability. PPO encourages the model to increase that probability gradually rather than making a drastic update based on a single positive experience.</p>
+<p>Think of PPO as gradient-based optimization with a mechanism that encourages the model to improve without becoming unstable.</p>
 <section id="reward-design" class="level2">
 <h2 class="anchored" data-anchor-id="reward-design">Reward Design</h2>
 <p>Reward design is a crucial aspect of reinforcement learning, as it defines the objectives and incentives for the agent. A well-designed reward function can guide the agent towards desired behaviors, while a poorly designed one can lead to unintended consequences.</p>
-<p>In the context of post-training optimization, reward design involves creating a reward function that aligns with human preferences and values. This can be achieved through various methods, such as:</p>
+<p>An example of reward design using metrics is to use a combination of BLEU score, ROUGE score, and human evaluation to assess the quality of generated text. The reward function could be a weighted sum of these metrics, where higher scores indicate better performance.</p>
+<p>BLEU score here measures the overlap between the generated text and reference text, while ROUGE score evaluates the recall of n-grams in the generated text.</p>
 </section>
 <section id="policy-gradients" class="level2">
 <h2 class="anchored" data-anchor-id="policy-gradients">Policy Gradients</h2>
+<p>Policy in the context of reinforcement learning refers to the strategy that an agent uses to determine its actions based on the current state. It can be represented as a probability distribution over actions given states.</p>
+<p>Policy gradients are a class of reinforcement learning algorithms that optimize the policy directly by estimating the gradient of the expected reward with respect to the policy parameters. The basic idea is to adjust the policy parameters in the direction that increases the expected reward.</p>
 </section>
 <section id="preference-tuning-with-ppo-rlhf" class="level2">
 <h2 class="anchored" data-anchor-id="preference-tuning-with-ppo-rlhf">Preference Tuning with PPO (RLHF)</h2>

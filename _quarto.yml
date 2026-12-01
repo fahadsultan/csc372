@@ -136,6 +136,8 @@ website:
           - llms_rlhf.ipynb
           - training_overview.ipynb
           - reasoning.ipynb
+          - openai_api.ipynb
+          - openai_agents.ipynb
         # - unsupervised.md
         # - section: diffusion.ipynb
         #   contents: 

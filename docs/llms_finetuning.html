@@ -632,6 +632,18 @@ window.Quarto = {
  <span class="menu-text">Reasoning Models</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./openai_api.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><code>openAI</code> API</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./openai_agents.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LLM Tools</span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -649,10 +661,32 @@ window.Quarto = {
   <li><a href="#chat-templates-and-the-structure-of-instructions" id="toc-chat-templates-and-the-structure-of-instructions" class="nav-link" data-scroll-target="#chat-templates-and-the-structure-of-instructions">Chat Templates and the Structure of Instructions</a></li>
   <li><a href="#best-practices-for-instruction-tuning" id="toc-best-practices-for-instruction-tuning" class="nav-link" data-scroll-target="#best-practices-for-instruction-tuning">Best Practices for Instruction Tuning</a></li>
   <li><a href="#implementation-details" id="toc-implementation-details" class="nav-link" data-scroll-target="#implementation-details">Implementation Details</a></li>
-  <li><a href="#hallucinations-tool-use-and-memory" id="toc-hallucinations-tool-use-and-memory" class="nav-link" data-scroll-target="#hallucinations-tool-use-and-memory">2.2. Hallucinations, Tool Use, and Memory</a></li>
-  <li><a href="#using-tools-to-reduce-hallucinations" id="toc-using-tools-to-reduce-hallucinations" class="nav-link" data-scroll-target="#using-tools-to-reduce-hallucinations">2.3. Using Tools to Reduce Hallucinations</a></li>
-  <li><a href="#knowledge-of-self" id="toc-knowledge-of-self" class="nav-link" data-scroll-target="#knowledge-of-self">2.4. Knowledge of Self</a></li>
-  <li><a href="#models-need-tokens-to-think" id="toc-models-need-tokens-to-think" class="nav-link" data-scroll-target="#models-need-tokens-to-think">2.5. Models Need Tokens to Think</a></li>
+  <li><a href="#instruction-fine-tuning-ift-datasets" id="toc-instruction-fine-tuning-ift-datasets" class="nav-link" data-scroll-target="#instruction-fine-tuning-ift-datasets">Instruction Fine-Tuning (IFT) Datasets</a>
+  <ul class="collapse">
+  <li><a href="#stanford-alpaca-2023" id="toc-stanford-alpaca-2023" class="nav-link" data-scroll-target="#stanford-alpaca-2023">1. Stanford Alpaca (2023)</a></li>
+  <li><a href="#popular-instruction-fine-tuning-datasets" id="toc-popular-instruction-fine-tuning-datasets" class="nav-link" data-scroll-target="#popular-instruction-fine-tuning-datasets">2. Popular Instruction Fine-Tuning Datasets</a></li>
+  <li><a href="#traditional-vs.-modern-dataset-formats" id="toc-traditional-vs.-modern-dataset-formats" class="nav-link" data-scroll-target="#traditional-vs.-modern-dataset-formats">3. Traditional vs.&nbsp;Modern Dataset Formats</a>
+  <ul class="collapse">
+  <li><a href="#alpaca-format-single-turn" id="toc-alpaca-format-single-turn" class="nav-link" data-scroll-target="#alpaca-format-single-turn">Alpaca Format (Single-Turn)</a></li>
+  <li><a href="#chat-format-multi-turn" id="toc-chat-format-multi-turn" class="nav-link" data-scroll-target="#chat-format-multi-turn">Chat Format (Multi-Turn)</a></li>
+  </ul></li>
+  <li><a href="#loading-datasets-in-python" id="toc-loading-datasets-in-python" class="nav-link" data-scroll-target="#loading-datasets-in-python">4. Loading Datasets in Python</a>
+  <ul class="collapse">
+  <li><a href="#stanford-alpaca" id="toc-stanford-alpaca" class="nav-link" data-scroll-target="#stanford-alpaca">Stanford Alpaca</a></li>
+  <li><a href="#ultrachat" id="toc-ultrachat" class="nav-link" data-scroll-target="#ultrachat">UltraChat</a></li>
+  </ul></li>
+  <li><a href="#choosing-a-dataset" id="toc-choosing-a-dataset" class="nav-link" data-scroll-target="#choosing-a-dataset">5. Choosing a Dataset</a></li>
+  <li><a href="#demo" id="toc-demo" class="nav-link" data-scroll-target="#demo">Demo</a>
+  <ul class="collapse">
+  <li><a href="#install-dependencies" id="toc-install-dependencies" class="nav-link" data-scroll-target="#install-dependencies">1. Install dependencies</a></li>
+  <li><a href="#load-the-base-and-instruction-tuned-models" id="toc-load-the-base-and-instruction-tuned-models" class="nav-link" data-scroll-target="#load-the-base-and-instruction-tuned-models">2. Load the base and instruction-tuned models</a></li>
+  <li><a href="#define-a-text-generation-function" id="toc-define-a-text-generation-function" class="nav-link" data-scroll-target="#define-a-text-generation-function">3. Define a text generation function</a></li>
+  <li><a href="#base-model-text-completion" id="toc-base-model-text-completion" class="nav-link" data-scroll-target="#base-model-text-completion">4. Base model: text completion</a></li>
+  <li><a href="#instruction-tuned-model-instruction-following" id="toc-instruction-tuned-model-instruction-following" class="nav-link" data-scroll-target="#instruction-tuned-model-instruction-following">5. Instruction-tuned model: instruction following</a></li>
+  <li><a href="#compare-both-models-on-different-tasks" id="toc-compare-both-models-on-different-tasks" class="nav-link" data-scroll-target="#compare-both-models-on-different-tasks">6. Compare both models on different tasks</a></li>
+  <li><a href="#demonstrate-few-shot-prompting-with-the-base-model" id="toc-demonstrate-few-shot-prompting-with-the-base-model" class="nav-link" data-scroll-target="#demonstrate-few-shot-prompting-with-the-base-model">7. Demonstrate few-shot prompting with the base model</a></li>
+  </ul></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -817,71 +851,360 @@ Are you sure about that?&lt;|im_end|&gt;
 <li><p>Learning rate: SFT typically uses a learning rate one to two orders of magnitude smaller than pretraining to best manage the different optimization dynamics (smaller datasets, smaller batches, and a strong pretrained initialization all favor more conservative updates). For example, OLMo 2 uses a peak learning rate of 3 ×10−4 for pretraining but 1 ×10−5 for SFT [12]. Olmo 3 uses a higher SFT learning rate of 5-8 ×10−5 [13], in part because its training infrastructure uses sequence packing, which fits multiple examples into each training sequence and increases the effective batch size measured in useful tokens. Larger batches produce lower-variance gradient estimates, which in turn supports a higher learning rate without destabilizing training – a relationship known as the linear scaling rule. The learning rate is commonly warmed up over a small fraction of training steps before decaying linearly. In practice, teams often sweep over multiple learning rates and select the best checkpoint on a held-out evaluation suite [13].</p></li>
 </ul>
 </section>
-<section id="hallucinations-tool-use-and-memory" class="level2">
-<h2 class="anchored" data-anchor-id="hallucinations-tool-use-and-memory">2.2. Hallucinations, Tool Use, and Memory</h2>
-<p>One major issue with LLMs is <strong>hallucination</strong>, where the model confidently generates incorrect or made-up information.</p>
-<p>Why does this happen?</p>
+<section id="instruction-fine-tuning-ift-datasets" class="level1">
+<h1>Instruction Fine-Tuning (IFT) Datasets</h1>
+<p>The most iconic and widely recognized dataset for <strong>Instruction Fine-Tuning (IFT)</strong>, also called <strong>Supervised Fine-Tuning (SFT)</strong>, is probably Stanford Alpaca. However, ShareGPT and UltraChat are more representative of modern conversational fine-tuning.</p>
+<p>There is no universally agreed-upon ranking of dataset popularity.</p>
+<section id="stanford-alpaca-2023" class="level2">
+<h2 class="anchored" data-anchor-id="stanford-alpaca-2023">1. Stanford Alpaca (2023)</h2>
 <ul>
-<li><p>During <strong>post-training</strong>, models learn that they must <strong>always</strong> give an answer.</p></li>
-<li><p>Even if the question doesn’t make sense, the model <strong>tries to generate a response</strong> instead of saying, “I don’t know.”</p></li>
+<li><strong>Size:</strong> 52,002 examples</li>
+<li><strong>Source:</strong> Synthetic data generated using <code>text-davinci-003</code>.</li>
+<li><strong>Method:</strong> Self-Instruct, starting with 175 human-written seed examples.</li>
+<li><strong>Original purpose:</strong> Instruction fine-tuning of LLaMA-7B.</li>
+<li><strong>Dataset:</strong> <a href="https://huggingface.co/datasets/tatsu-lab/alpaca">tatsu-lab/alpaca</a></li>
+<li><strong>Project:</strong> <a href="https://crfm.stanford.edu/2023/03/13/alpaca.html">Stanford Alpaca</a></li>
 </ul>
-<p>How Meta Deals with Hallucinations</p>
-<p>Meta’s research on <strong>factuality</strong> (from their <a href="https://arxiv.org/pdf/2407.21783">Llama 3 paper</a>) describes a way to improve this:</p>
-<ol type="1">
-<li>Extract a snippet of training data.</li>
-<li>Generate a factual question about it using Llama 3.</li>
-<li>Have Llama 3 generate an answer.</li>
-<li>Score the response against the original data.</li>
-<li>If incorrect, train the model to recognize and refuse incorrect responses.</li>
-</ol>
-<p>Essentially, this process <strong>teaches models to recognize their own knowledge limits</strong>.</p>
+<p>The entire dataset was generated for less than $500.</p>
+<p>Each example has three primary fields:</p>
+<ul>
+<li><code>instruction</code>: A description of the task the model should perform.</li>
+<li><code>input</code>: Optional additional context for the instruction.</li>
+<li><code>output</code>: The desired response to the instruction.</li>
+</ul>
+<p>An illustrative example:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"instruction"</span><span class="fu">:</span> <span class="st">"Translate the following sentence into French."</span><span class="fu">,</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"input"</span><span class="fu">:</span> <span class="st">"The weather is beautiful today."</span><span class="fu">,</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"output"</span><span class="fu">:</span> <span class="st">"Il fait beau aujourd'hui."</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
-<section id="using-tools-to-reduce-hallucinations" class="level2">
-<h2 class="anchored" data-anchor-id="using-tools-to-reduce-hallucinations">2.3. Using Tools to Reduce Hallucinations</h2>
-<p>One way to fix hallucinations is to <strong>train models to use tools</strong> when they don’t know the answer. This approach follows the pattern:</p>
-<pre><code>&lt;|im_start|&gt;user&lt;|im_sep|&gt;Who is Orson Kovacs?&lt;|im_end|&gt;
-&lt;|im_start|&gt;assistant&lt;|im_sep|&gt;&lt;SEARCH_START&gt;Who is Orson Kovacs?&lt;SEARCH_END&gt;&lt;|im_end|&gt;
-
-[...search results...]
-
-&lt;|im_start|&gt;assistant&lt;|im_sep|&gt;Orson Kovacs is ....&lt;|im_end|&gt;</code></pre>
-<p>With repeated training, models learn that <strong>if they don’t know something, they should look it up</strong> instead of making things up.</p>
-<p>“Vague Recollection” vs.&nbsp;“Working Memory”</p>
-<ul>
-<li><p><strong>Model parameters store vague recollections</strong> (like remembering something from a month ago).</p></li>
-<li><p><strong>Context tokens function as working memory</strong>, giving models access to fresh information.</p></li>
-</ul>
-<p>This is why <strong>retrieval-augmented generation (RAG)</strong> works so well: if the model has direct access to relevant documents, it <strong>doesn’t need to guess</strong>.</p>
+<section id="popular-instruction-fine-tuning-datasets" class="level2">
+<h2 class="anchored" data-anchor-id="popular-instruction-fine-tuning-datasets">2. Popular Instruction Fine-Tuning Datasets</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Dataset</th>
+<th>Year</th>
+<th>Size (approx.)</th>
+<th>Data Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://huggingface.co/datasets/Muennighoff/flan">FLAN</a></td>
+<td>2022</td>
+<td>1.8M</td>
+<td>Existing NLP datasets</td>
+</tr>
+<tr class="even">
+<td><a href="https://huggingface.co/datasets/tatsu-lab/alpaca">Alpaca</a></td>
+<td>2023</td>
+<td>52K</td>
+<td>GPT-3</td>
+</tr>
+<tr class="odd">
+<td><a href="https://huggingface.co/datasets/databricks/databricks-dolly-15k">Dolly</a></td>
+<td>2023</td>
+<td>15K</td>
+<td>Human-written</td>
+</tr>
+<tr class="even">
+<td><a href="https://huggingface.co/datasets/vicgalle/alpaca-gpt4">Alpaca-GPT4</a></td>
+<td>2023</td>
+<td>52K</td>
+<td>GPT-4</td>
+</tr>
+<tr class="odd">
+<td><a href="https://huggingface.co/datasets/OpenAssistant/oasst1">OpenAssistant</a></td>
+<td>2023</td>
+<td>161K messages</td>
+<td>Human-written</td>
+</tr>
+<tr class="even">
+<td><a href="https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k">UltraChat 200k</a></td>
+<td>2023</td>
+<td>200K</td>
+<td>Synthetic conversations</td>
+</tr>
+<tr class="odd">
+<td><a href="https://huggingface.co/datasets/teknium/OpenHermes-2.5">OpenHermes 2.5</a></td>
+<td>2023</td>
+<td>1M</td>
+<td>Mixed</td>
+</tr>
+<tr class="even">
+<td><a href="https://huggingface.co/datasets/Open-Orca/OpenOrca">OpenOrca</a></td>
+<td>2023</td>
+<td>4.2M originally</td>
+<td>GPT-3.5 and GPT-4</td>
+</tr>
+<tr class="odd">
+<td><a href="https://huggingface.co/datasets/allenai/tulu-3-sft-mixture">Tülu 3 SFT</a></td>
+<td>2024</td>
+<td>939K</td>
+<td>Mixed</td>
+</tr>
+<tr class="even">
+<td><a href="https://huggingface.co/datasets/HuggingFaceTB/smoltalk">SmolTalk</a></td>
+<td>2024</td>
+<td>460K</td>
+<td>Mixed</td>
+</tr>
+</tbody>
+</table>
+<p>Dataset sizes are approximate and may vary across versions and subsets.</p>
 </section>
-<section id="knowledge-of-self" class="level2">
-<h2 class="anchored" data-anchor-id="knowledge-of-self">2.4. Knowledge of Self</h2>
-<p>If you prompt an <strong>untuned base model</strong> about who it is, it will likely hallucinate. For example, a non-OpenAI model might still say it was created by OpenAI simply because most internet data links AI models to OpenAI.</p>
-<p>How to Fix This</p>
-<ul>
-<li><p><strong><a href="https://huggingface.co/datasets/allenai/olmo-2-hard-coded">Hardcode self-identity into training data</a></strong> → Example: <strong><a href="https://huggingface.co/datasets/allenai/tulu-3-sft-olmo-2-mixture">Olmo-2 dataset</a></strong>.</p></li>
-<li><p><strong>Use system messages</strong> → At the start of every conversation, include a reminder of its identity.</p></li>
-</ul>
-<p><strong>By default, LLMs have no real knowledge of themselves</strong>. Without specific training, they default to generic AI responses.</p>
+<section id="traditional-vs.-modern-dataset-formats" class="level2">
+<h2 class="anchored" data-anchor-id="traditional-vs.-modern-dataset-formats">3. Traditional vs.&nbsp;Modern Dataset Formats</h2>
+<p>Older datasets like Alpaca primarily contain single-turn instructions and responses. Modern datasets like UltraChat support multi-turn conversations with explicit roles.</p>
+<section id="alpaca-format-single-turn" class="level3">
+<h3 class="anchored" data-anchor-id="alpaca-format-single-turn">Alpaca Format (Single-Turn)</h3>
+<div class="sourceCode" id="cb7"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"instruction"</span><span class="fu">:</span> <span class="st">"Explain gravity."</span><span class="fu">,</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"input"</span><span class="fu">:</span> <span class="st">""</span><span class="fu">,</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"output"</span><span class="fu">:</span> <span class="st">"Gravity is a force of attraction between objects with mass."</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
-<section id="models-need-tokens-to-think" class="level2">
-<h2 class="anchored" data-anchor-id="models-need-tokens-to-think">2.5. Models Need Tokens to Think</h2>
-<p>LLMs <strong>don’t reason like humans</strong>. They generate tokens <strong>sequentially</strong>, meaning they need structured generation to think properly.</p>
-<p>Example: Bad vs.&nbsp;Good Model Output</p>
-<p><strong>Bad Model Output</strong>:</p>
-<p><code>Human: Emily buys 3 apples and 2 oranges. Each orange costs $2. The total cost of all the fruit is $13. What is the cost of apples? Assistant: The answer is $3.</code></p>
-<p>The model <strong>jumps to the answer</strong> without breaking it down.</p>
-<p><strong>Good Model Output</strong>:</p>
-<p><code>Human: Emily buys 3 apples and 2 oranges. Each orange costs $2. The total cost of all the fruit is $13. What is the cost of apples? Assistant: The total cost of the oranges is $4. 13 - 4 = 9, so the cost of the 3 apples is $9. 9/3 = 3, so each apple costs $3.</code></p>
-<p>Here, the model <strong>works through the reasoning step-by-step</strong>.</p>
-<p>Why This Matters</p>
-<ul>
-<li><p>If a model <strong>jumps straight to an answer</strong>, it might just be guessing.</p></li>
-<li><p>If it <strong>walks through the solution step-by-step</strong>, it’s more reliable.</p></li>
-<li><p>The model <strong>breaks down the problem into smaller steps</strong>. Since there are finite layers in the model, one token output cannot be processed indefinitely. Breaking down the problem into smaller steps allows the model to process the problem in a way that is more likely to yield the correct answer.</p></li>
-</ul>
-<p>For <strong>math and logic tasks</strong>, it’s best to ask the model to <strong>use external tools</strong> rather than relying on its own reasoning.</p>
+<section id="chat-format-multi-turn" class="level3">
+<h3 class="anchored" data-anchor-id="chat-format-multi-turn">Chat Format (Multi-Turn)</h3>
+<div class="sourceCode" id="cb8"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"messages"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"role"</span><span class="fu">:</span> <span class="st">"system"</span><span class="fu">,</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"content"</span><span class="fu">:</span> <span class="st">"You are a helpful assistant."</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"role"</span><span class="fu">:</span> <span class="st">"user"</span><span class="fu">,</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"content"</span><span class="fu">:</span> <span class="st">"Explain gravity."</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"role"</span><span class="fu">:</span> <span class="st">"assistant"</span><span class="fu">,</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"content"</span><span class="fu">:</span> <span class="st">"Gravity is a force of attraction between objects with mass."</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"role"</span><span class="fu">:</span> <span class="st">"user"</span><span class="fu">,</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"content"</span><span class="fu">:</span> <span class="st">"What about on the Moon?"</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"role"</span><span class="fu">:</span> <span class="st">"assistant"</span><span class="fu">,</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"content"</span><span class="fu">:</span> <span class="st">"The Moon's gravity is approximately one-sixth of Earth's gravity."</span></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The latter is usually stored as a list of messages and subsequently serialized using the model’s <strong>chat template</strong> before tokenization.</p>
+</section>
+</section>
+<section id="loading-datasets-in-python" class="level2">
+<h2 class="anchored" data-anchor-id="loading-datasets-in-python">4. Loading Datasets in Python</h2>
+<section id="stanford-alpaca" class="level3">
+<h3 class="anchored" data-anchor-id="stanford-alpaca">Stanford Alpaca</h3>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datasets <span class="im">import</span> load_dataset</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>dataset <span class="op">=</span> load_dataset(</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"tatsu-lab/alpaca"</span>,</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    split<span class="op">=</span><span class="st">"train"</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(dataset[<span class="dv">0</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="ultrachat" class="level3">
+<h3 class="anchored" data-anchor-id="ultrachat">UltraChat</h3>
+<div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datasets <span class="im">import</span> load_dataset</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>dataset <span class="op">=</span> load_dataset(</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"HuggingFaceH4/ultrachat_200k"</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    split<span class="op">=</span><span class="st">"train_sft"</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(dataset[<span class="dv">0</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+</section>
+<section id="choosing-a-dataset" class="level2">
+<h2 class="anchored" data-anchor-id="choosing-a-dataset">5. Choosing a Dataset</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Objective</th>
+<th>Recommended Dataset</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Introducing instruction fine-tuning</td>
+<td>Alpaca</td>
+</tr>
+<tr class="even">
+<td>Human-generated instruction data</td>
+<td>Dolly 15K</td>
+</tr>
+<tr class="odd">
+<td>Teaching chat templates</td>
+<td>UltraChat 200k</td>
+</tr>
+<tr class="even">
+<td>Demonstrating multi-turn conversations</td>
+<td>UltraChat 200k</td>
+</tr>
+<tr class="odd">
+<td>Large-scale synthetic instruction data</td>
+<td>OpenOrca</td>
+</tr>
+<tr class="even">
+<td>Studying modern post-training pipelines</td>
+<td>Tülu 3</td>
+</tr>
+</tbody>
+</table>
+<p>For an educational GPT implementation project, Alpaca is a particularly suitable choice because of its relatively small size and simple structure. A subset of 5,000–10,000 examples can be used depending on the model size and available compute.</p>
+<p>Its simple structure makes it particularly suitable for demonstrating the transition from a next-token prediction model to an instruction-following assistant.</p>
+</section>
+<section id="demo" class="level2">
+<h2 class="anchored" data-anchor-id="demo">Demo</h2>
+<p><a href="https://colab.research.google.com/drive/1DVXAgLmshy_1qSZuUz-cBGgc7OenSdDT?usp=sharing">Link to Colab file</a></p>
+<p>SmolLM2-135M from Hugging Face is a small decoder-only Transformer with both a base and an instruction-tuned checkpoint.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 48%">
+<col style="width: 51%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Training</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>HuggingFaceTB/SmolLM2-135M</code></td>
+<td>Pre-trained base model</td>
+</tr>
+<tr class="even">
+<td><code>HuggingFaceTB/SmolLM2-135M-Instruct</code></td>
+<td>Post-trained instruction-following model</td>
+</tr>
+</tbody>
+</table>
+<p>Both have approximately 135 million parameters and are small enough to run on a CPU or in Google Colab.</p>
+<section id="install-dependencies" class="level3">
+<h3 class="anchored" data-anchor-id="install-dependencies">1. Install dependencies</h3>
+<p>!pip install -q transformers torch</p>
+</section>
+<section id="load-the-base-and-instruction-tuned-models" class="level3">
+<h3 class="anchored" data-anchor-id="load-the-base-and-instruction-tuned-models">2. Load the base and instruction-tuned models</h3>
+<div id="cell-16" class="cell" data-vscode="{&quot;languageId&quot;:&quot;plaintext&quot;}">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> transformers <span class="im">import</span> AutoModelForCausalLM, AutoTokenizer</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>base_id             <span class="op">=</span> <span class="st">"HuggingFaceTB/SmolLM2-135M"</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>base_tokenizer      <span class="op">=</span> AutoTokenizer.from_pretrained(base_id)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>base_model          <span class="op">=</span> AutoModelForCausalLM.from_pretrained(base_id)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>instruct_id         <span class="op">=</span> <span class="st">"HuggingFaceTB/SmolLM2-135M-Instruct"</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>instruct_tokenizer  <span class="op">=</span> AutoTokenizer.from_pretrained(instruct_id)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>instruct_model      <span class="op">=</span> AutoModelForCausalLM.from_pretrained(instruct_id)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="define-a-text-generation-function" class="level3">
+<h3 class="anchored" data-anchor-id="define-a-text-generation-function">3. Define a text generation function</h3>
+<div id="cell-18" class="cell" data-vscode="{&quot;languageId&quot;:&quot;plaintext&quot;}">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> generate(model, tokenizer, prompt):</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    inputs <span class="op">=</span> tokenizer(prompt, return_tensors<span class="op">=</span><span class="st">"pt"</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> torch.no_grad():</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>        outputs <span class="op">=</span> model.generate(</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>            <span class="op">**</span>inputs,</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>            max_new_tokens<span class="op">=</span><span class="dv">100</span>,</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>            do_sample<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>            pad_token_id<span class="op">=</span>tokenizer.eos_token_id</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    new_tokens <span class="op">=</span> outputs[<span class="dv">0</span>, inputs[<span class="st">"input_ids"</span>].shape[<span class="dv">1</span>]:]</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> tokenizer.decode(new_tokens, skip_special_tokens<span class="op">=</span><span class="va">True</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="base-model-text-completion" class="level3">
+<h3 class="anchored" data-anchor-id="base-model-text-completion">4. Base model: text completion</h3>
+<div id="cell-20" class="cell" data-vscode="{&quot;languageId&quot;:&quot;plaintext&quot;}">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>prompt <span class="op">=</span> <span class="st">"Explain why the sky is blue."</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(generate(base_model, base_tokenizer, prompt))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="instruction-tuned-model-instruction-following" class="level3">
+<h3 class="anchored" data-anchor-id="instruction-tuned-model-instruction-following">5. Instruction-tuned model: instruction following</h3>
+<div id="cell-22" class="cell" data-vscode="{&quot;languageId&quot;:&quot;plaintext&quot;}">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>messages <span class="op">=</span> [</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: prompt}</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>formatted_prompt <span class="op">=</span> instruct_tokenizer.apply_chat_template(</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    messages,</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    tokenize<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    add_generation_prompt<span class="op">=</span><span class="va">True</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(formatted_prompt)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="cell-23" class="cell" data-vscode="{&quot;languageId&quot;:&quot;plaintext&quot;}">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(generate(</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    instruct_model,</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    instruct_tokenizer,</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    formatted_prompt</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="compare-both-models-on-different-tasks" class="level3">
+<h3 class="anchored" data-anchor-id="compare-both-models-on-different-tasks">6. Compare both models on different tasks</h3>
+<div id="cell-25" class="cell" data-vscode="{&quot;languageId&quot;:&quot;plaintext&quot;}">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>prompts <span class="op">=</span> [</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Explain why the sky is blue."</span>,</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Translate 'Good morning' into French."</span>,</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"List three benefits of exercise."</span>,</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"What is the capital of France?"</span>,</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Write a short poem about a cat."</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> prompt <span class="kw">in</span> prompts:</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">PROMPT:"</span>, prompt)</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">BASE MODEL:"</span>)</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(generate(base_model, base_tokenizer, prompt))</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>    formatted_prompt <span class="op">=</span> instruct_tokenizer.apply_chat_template(</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>        [{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: prompt}],</span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>        tokenize<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>        add_generation_prompt<span class="op">=</span><span class="va">True</span></span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">INSTRUCTION-TUNED MODEL:"</span>)</span>
+<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(generate(</span>
+<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a>        instruct_model,</span>
+<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a>        instruct_tokenizer,</span>
+<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a>        formatted_prompt</span>
+<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a>    ))</span>
+<span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"-"</span> <span class="op">*</span> <span class="dv">60</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="demonstrate-few-shot-prompting-with-the-base-model" class="level3">
+<h3 class="anchored" data-anchor-id="demonstrate-few-shot-prompting-with-the-base-model">7. Demonstrate few-shot prompting with the base model</h3>
+<div id="cell-27" class="cell" data-vscode="{&quot;languageId&quot;:&quot;plaintext&quot;}">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>prompt <span class="op">=</span> <span class="st">"""Translate English to French:</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="st">dog =&gt; chien</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="st">cat =&gt; chat</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="st">apple =&gt; pomme</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="st">cheese =&gt;"""</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(generate(base_model, base_tokenizer, prompt))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
 
 
+</section>
+</section>
 </section>
 
 </main> <!-- /main -->
