@@ -133,10 +133,9 @@ website:
           contents:
           - llms_finetuning.ipynb
           - preference_optimization.ipynb
-          - llms_rlhf.ipynb
-          - training_overview.ipynb
           - reasoning.ipynb
-          - openai_api.ipynb
+        - section: openai_api.ipynb
+          contents:
           - openai_agents.ipynb
         # - unsupervised.md
         # - section: diffusion.ipynb

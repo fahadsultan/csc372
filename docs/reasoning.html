@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Reasoning Models</title>
+<title>Reasoning in Large Language Models</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -19,6 +19,40 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -69,6 +103,35 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="style.css">
 </head>
@@ -207,7 +270,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./llms_post_overview.html">Post-Training</a></li><li class="breadcrumb-item"><a href="./reasoning.html">Reasoning Models</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./llms_post_overview.html">Post-Training</a></li><li class="breadcrumb-item"><a href="./reasoning.html">Reasoning in Large Language Models</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -548,37 +611,30 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./preference_optimization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Proximal Policy Optimization (PPO)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./llms_rlhf.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Direct Preference Optimization (DPO)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./training_overview.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Reinforcemnt Learning with Verifiable Rewards (RLVR)</span></a>
+ <span class="menu-text">Reinforcement Learning with Human Feedback (RLHF)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./reasoning.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Reasoning Models</span></a>
+ <span class="menu-text">Reasoning in Large Language Models</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./openai_api.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><code>openAI</code> API</span></a>
-  </div>
-</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./openai_api.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Building with LLMs</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./openai_agents.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">LLM Tools</span></a>
+ <span class="menu-text">Function Calling, Tools Usage and Agents</span></a>
   </div>
 </li>
       </ul>
@@ -588,15 +644,54 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#what-is-reasoning" id="toc-what-is-reasoning" class="nav-link active" data-scroll-target="#what-is-reasoning">What is Reasoning?</a></li>
+  <li><a href="#chain-of-thought-cot" id="toc-chain-of-thought-cot" class="nav-link" data-scroll-target="#chain-of-thought-cot">Chain of Thought (CoT)</a></li>
+  <li><a href="#reasoning-models" id="toc-reasoning-models" class="nav-link" data-scroll-target="#reasoning-models">Reasoning Models</a></li>
+  <li><a href="#test-time-compute" id="toc-test-time-compute" class="nav-link" data-scroll-target="#test-time-compute">Test-Time Compute</a></li>
+  <li><a href="#training-reasoning-models" id="toc-training-reasoning-models" class="nav-link" data-scroll-target="#training-reasoning-models">Training Reasoning Models</a>
+  <ul class="collapse">
+  <li><a href="#supervised-fine-tuning-sft" id="toc-supervised-fine-tuning-sft" class="nav-link" data-scroll-target="#supervised-fine-tuning-sft">Supervised Fine-Tuning (SFT)</a></li>
+  <li><a href="#reinforcement-learning-rl" id="toc-reinforcement-learning-rl" class="nav-link" data-scroll-target="#reinforcement-learning-rl">Reinforcement Learning (RL)</a></li>
+  </ul></li>
+  <li><a href="#reinforcement-learning-with-verifiable-rewards-rlvr" id="toc-reinforcement-learning-with-verifiable-rewards-rlvr" class="nav-link" data-scroll-target="#reinforcement-learning-with-verifiable-rewards-rlvr">Reinforcement Learning with Verifiable Rewards (RLVR)</a>
+  <ul class="collapse">
+  <li><a href="#examples-of-verifiable-rewards" id="toc-examples-of-verifiable-rewards" class="nav-link" data-scroll-target="#examples-of-verifiable-rewards">Examples of Verifiable Rewards</a></li>
+  <li><a href="#rlhf-vs.-rlvr" id="toc-rlhf-vs.-rlvr" class="nav-link" data-scroll-target="#rlhf-vs.-rlvr">RLHF vs.&nbsp;RLVR</a></li>
+  </ul></li>
+  <li><a href="#group-relative-policy-optimization-grpo" id="toc-group-relative-policy-optimization-grpo" class="nav-link" data-scroll-target="#group-relative-policy-optimization-grpo">Group Relative Policy Optimization (GRPO)</a>
+  <ul class="collapse">
+  <li><a href="#step-1-generate-multiple-responses" id="toc-step-1-generate-multiple-responses" class="nav-link" data-scroll-target="#step-1-generate-multiple-responses">Step 1: Generate Multiple Responses</a></li>
+  <li><a href="#step-2-evaluate-the-responses" id="toc-step-2-evaluate-the-responses" class="nav-link" data-scroll-target="#step-2-evaluate-the-responses">Step 2: Evaluate the Responses</a></li>
+  <li><a href="#step-3-calculate-relative-advantages" id="toc-step-3-calculate-relative-advantages" class="nav-link" data-scroll-target="#step-3-calculate-relative-advantages">Step 3: Calculate Relative Advantages</a></li>
+  <li><a href="#step-4-update-the-model" id="toc-step-4-update-the-model" class="nav-link" data-scroll-target="#step-4-update-the-model">Step 4: Update the Model</a></li>
+  <li><a href="#ppo-vs.-grpo" id="toc-ppo-vs.-grpo" class="nav-link" data-scroll-target="#ppo-vs.-grpo">PPO vs.&nbsp;GRPO</a></li>
+  </ul></li>
+  <li><a href="#emergence-of-reasoning-behavior" id="toc-emergence-of-reasoning-behavior" class="nav-link" data-scroll-target="#emergence-of-reasoning-behavior">Emergence of Reasoning Behavior</a></li>
+  <li><a href="#evaluating-reasoning-models" id="toc-evaluating-reasoning-models" class="nav-link" data-scroll-target="#evaluating-reasoning-models">Evaluating Reasoning Models</a></li>
+  <li><a href="#reasoning-datasets" id="toc-reasoning-datasets" class="nav-link" data-scroll-target="#reasoning-datasets">Reasoning Datasets</a></li>
+  <li><a href="#popular-reasoning-datasets" id="toc-popular-reasoning-datasets" class="nav-link" data-scroll-target="#popular-reasoning-datasets">Popular Reasoning Datasets</a>
+  <ul class="collapse">
+  <li><a href="#reasoning-sft-datasets" id="toc-reasoning-sft-datasets" class="nav-link" data-scroll-target="#reasoning-sft-datasets">Reasoning SFT Datasets</a></li>
+  <li><a href="#reasoning-rlvr-datasets" id="toc-reasoning-rlvr-datasets" class="nav-link" data-scroll-target="#reasoning-rlvr-datasets">Reasoning RLVR Datasets</a></li>
+  <li><a href="#dataset-structure" id="toc-dataset-structure" class="nav-link" data-scroll-target="#dataset-structure">Dataset Structure</a></li>
+  </ul></li>
+  <li><a href="#reasoning-sft-vs.-rlvr-datasets" id="toc-reasoning-sft-vs.-rlvr-datasets" class="nav-link" data-scroll-target="#reasoning-sft-vs.-rlvr-datasets"><strong>Reasoning SFT vs.&nbsp;RLVR datasets</strong></a></li>
+  <li><a href="#a-real-world-example-dapo-math-17k" id="toc-a-real-world-example-dapo-math-17k" class="nav-link" data-scroll-target="#a-real-world-example-dapo-math-17k"><strong>A real-world example: DAPO-Math-17k</strong></a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><strong>Summary</strong></a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./llms_post_overview.html">Post-Training</a></li><li class="breadcrumb-item"><a href="./reasoning.html">Reasoning Models</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./llms_post_overview.html">Post-Training</a></li><li class="breadcrumb-item"><a href="./reasoning.html">Reasoning in Large Language Models</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Reasoning Models</h1>
+<h1 class="title">Reasoning in Large Language Models</h1>
 </div>
 
 
@@ -613,8 +708,790 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="what-is-reasoning" class="level2">
+<h2 class="anchored" data-anchor-id="what-is-reasoning">What is Reasoning?</h2>
+<p>Reasoning is the ability to use available information to derive conclusions, solve problems, and make decisions.</p>
+<p>It is useful to distinguish between knowledge retrieval and reasoning:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Knowledge Retrieval</th>
+<th>Reasoning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>What is the capital of France?</td>
+<td>If I drive 180 miles at 60 mph, when will I arrive?</td>
+</tr>
+<tr class="even">
+<td>Who wrote Hamlet?</td>
+<td>What is the time complexity of this algorithm?</td>
+</tr>
+<tr class="odd">
+<td>What is a prime number?</td>
+<td>Is 127 a prime number?</td>
+</tr>
+</tbody>
+</table>
+<p>Knowledge retrieval primarily involves recalling information, whereas reasoning involves manipulating information to arrive at a conclusion.</p>
+</section>
+<section id="chain-of-thought-cot" class="level2">
+<h2 class="anchored" data-anchor-id="chain-of-thought-cot">Chain of Thought (CoT)</h2>
+<p>One way to improve reasoning is to encourage the model to generate intermediate steps before producing its final answer.</p>
+<p>Consider the following example:</p>
+<p><strong>Prompt:</strong> A store sells notebooks for $4 each. If I buy five notebooks and receive a 20% discount, how much do I pay?</p>
+<p><strong>Direct response:</strong></p>
+<blockquote class="blockquote">
+<p>$16.</p>
+</blockquote>
+<p><strong>Response with intermediate reasoning:</strong></p>
+<blockquote class="blockquote">
+<p>Five notebooks cost $4 × 5 = $20.</p>
+<p>A 20% discount amounts to $4.</p>
+<p>The final price is $20 − $4 = $16.</p>
+</blockquote>
+<p>Generating intermediate steps gives the model additional opportunities to perform calculations, decompose problems, and identify mistakes.</p>
+<p>Importantly, a plausible explanation does not guarantee that the answer is correct.</p>
+</section>
+<section id="reasoning-models" class="level2">
+<h2 class="anchored" data-anchor-id="reasoning-models">Reasoning Models</h2>
+<p>Reasoning models are LLMs optimized to spend additional computation on solving a problem before producing a final answer.</p>
+<p>Conceptually, we can distinguish between two generation patterns:</p>
+<ul>
+<li><strong>Standard LLM:</strong> Prompt → Answer</li>
+<li><strong>Reasoning LLM:</strong> Prompt → Intermediate reasoning → Answer</li>
+</ul>
+<p>Both models still operate through autoregressive next-token prediction.</p>
+<p>Some reasoning models use special tokens to distinguish intermediate reasoning from the final response:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">think</span>&gt;</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>Intermediate problem-solving steps...</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">think</span>&gt;</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>Final answer.</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The intermediate tokens become part of the context available when generating subsequent tokens.</p>
+<p>Depending on the model and provider, these tokens may be hidden from the user or presented as a summarized explanation.</p>
+</section>
+<section id="test-time-compute" class="level2">
+<h2 class="anchored" data-anchor-id="test-time-compute">Test-Time Compute</h2>
+<p>Traditionally, improving model performance has largely involved increasing computational resources during training:</p>
+<ul>
+<li>More parameters</li>
+<li>More training data</li>
+<li>More training steps</li>
+</ul>
+<p>Reasoning models introduce another dimension: the amount of computation allocated during inference.</p>
+<p>This is known as <strong>test-time compute</strong> or <strong>inference-time compute</strong>.</p>
+<p>A model may use additional computation to:</p>
+<ul>
+<li>Break a complex problem into smaller subproblems.</li>
+<li>Explore alternative solutions.</li>
+<li>Check intermediate calculations.</li>
+<li>Reconsider an incorrect approach.</li>
+<li>Verify a proposed answer.</li>
+</ul>
+<p>Increasing inference-time computation can improve performance on difficult tasks, but it also increases latency and computational cost.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Training-Time Compute</th>
+<th>Test-Time Compute</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Used to learn model parameters</td>
+<td>Used to solve a particular problem</td>
+</tr>
+<tr class="even">
+<td>Changes model weights</td>
+<td>Typically leaves model weights unchanged</td>
+</tr>
+<tr class="odd">
+<td>Incurred during training</td>
+<td>Incurred during inference</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="training-reasoning-models" class="level2">
+<h2 class="anchored" data-anchor-id="training-reasoning-models">Training Reasoning Models</h2>
+<p>There are two complementary approaches to improving the reasoning capabilities of an LLM.</p>
+<section id="supervised-fine-tuning-sft" class="level3">
+<h3 class="anchored" data-anchor-id="supervised-fine-tuning-sft">Supervised Fine-Tuning (SFT)</h3>
+<p>Train the model on examples containing:</p>
+<ul>
+<li>A problem or question.</li>
+<li>Intermediate solution steps.</li>
+<li>A correct final answer.</li>
+</ul>
+<p>The model learns to imitate demonstrated problem-solving strategies.</p>
+<p>The training objective remains next-token prediction, but the target sequence now includes intermediate reasoning tokens.</p>
+</section>
+<section id="reinforcement-learning-rl" class="level3">
+<h3 class="anchored" data-anchor-id="reinforcement-learning-rl">Reinforcement Learning (RL)</h3>
+<p>Instead of prescribing the intermediate steps, allow the model to generate its own solutions and reward successful outcomes.</p>
+<p>For example, given a mathematical problem:</p>
+<ol type="1">
+<li>The model generates a solution.</li>
+<li>The final answer is evaluated.</li>
+<li>The model receives a reward.</li>
+<li>The model’s parameters are updated to encourage successful behavior.</li>
+</ol>
+<p>The model is not necessarily told how to solve the problem. It learns which generated sequences are associated with successful outcomes.</p>
+</section>
+</section>
+<section id="reinforcement-learning-with-verifiable-rewards-rlvr" class="level2">
+<h2 class="anchored" data-anchor-id="reinforcement-learning-with-verifiable-rewards-rlvr">Reinforcement Learning with Verifiable Rewards (RLVR)</h2>
+<p>Many reasoning tasks have outcomes that can be evaluated automatically.</p>
+<p>Rather than training a separate neural network to approximate human preferences, we can construct a reward function that directly checks whether a solution is correct.</p>
+<p>For example:</p>
+<p><span class="math display">\[
+R(x,y) =
+\begin{cases}
+1 &amp; \text{if the answer is correct} \\
+0 &amp; \text{otherwise}
+\end{cases}
+\]</span></p>
+<p>where:</p>
+<ul>
+<li><span class="math inline">\(x\)</span> is the input problem.</li>
+<li><span class="math inline">\(y\)</span> is the model’s generated solution.</li>
+<li><span class="math inline">\(R(x,y)\)</span> is the reward assigned to that solution.</li>
+</ul>
+<section id="examples-of-verifiable-rewards" class="level3">
+<h3 class="anchored" data-anchor-id="examples-of-verifiable-rewards">Examples of Verifiable Rewards</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Verification Mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mathematics</td>
+<td>Compare against the correct answer</td>
+</tr>
+<tr class="even">
+<td>Programming</td>
+<td>Execute unit tests</td>
+</tr>
+<tr class="odd">
+<td>SQL generation</td>
+<td>Compare query results</td>
+</tr>
+<tr class="even">
+<td>Chess puzzles</td>
+<td>Check whether the move solves the puzzle</td>
+</tr>
+<tr class="odd">
+<td>Logic puzzles</td>
+<td>Check whether all constraints are satisfied</td>
+</tr>
+</tbody>
+</table>
+<p>For a programming problem, a more granular reward could be:</p>
+<p><span class="math display">\[
+R(x,y) =
+\frac{\text{Number of tests passed}}
+{\text{Total number of tests}}
+\]</span></p>
+<p>A solution passing 8 out of 10 unit tests would receive a reward of 0.8.</p>
+</section>
+<section id="rlhf-vs.-rlvr" class="level3">
+<h3 class="anchored" data-anchor-id="rlhf-vs.-rlvr">RLHF vs.&nbsp;RLVR</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>RLHF</th>
+<th>RLVR</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Reward source</td>
+<td>Human preferences</td>
+<td>Automatic verification</td>
+</tr>
+<tr class="even">
+<td>Learned reward model</td>
+<td>Commonly required</td>
+<td>Not necessarily required</td>
+</tr>
+<tr class="odd">
+<td>Feedback</td>
+<td>Often subjective</td>
+<td>Typically objective</td>
+</tr>
+<tr class="even">
+<td>Example</td>
+<td>Is this response helpful?</td>
+<td>Does this code pass its tests?</td>
+</tr>
+</tbody>
+</table>
+<p>RLHF is particularly useful when response quality is difficult to measure objectively. RLVR is particularly useful when correctness can be checked programmatically.</p>
+</section>
+</section>
+<section id="group-relative-policy-optimization-grpo" class="level2">
+<h2 class="anchored" data-anchor-id="group-relative-policy-optimization-grpo">Group Relative Policy Optimization (GRPO)</h2>
+<p>GRPO is a reinforcement learning algorithm introduced in DeepSeekMath and subsequently used to train reasoning models.</p>
+<p>The central idea is to generate multiple solutions to the same problem and compare their rewards.</p>
+<section id="step-1-generate-multiple-responses" class="level3">
+<h3 class="anchored" data-anchor-id="step-1-generate-multiple-responses">Step 1: Generate Multiple Responses</h3>
+<p>Given a prompt <span class="math inline">\(x\)</span>, sample <span class="math inline">\(G\)</span> responses from the language model:</p>
+<p><span class="math display">\[
+y_1,y_2,\ldots,y_G \sim \pi_\theta(\cdot \mid x)
+\]</span></p>
+<p>Each response may represent a different approach to solving the same problem.</p>
+</section>
+<section id="step-2-evaluate-the-responses" class="level3">
+<h3 class="anchored" data-anchor-id="step-2-evaluate-the-responses">Step 2: Evaluate the Responses</h3>
+<p>Use a reward function to evaluate each response:</p>
+<p><span class="math display">\[
+r_i = R(x,y_i)
+\]</span></p>
+<p>For example, suppose the model generates five responses to a mathematical problem whose correct answer is 42.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Response</th>
+<th style="text-align: right;">Final Answer</th>
+<th style="text-align: right;">Reward</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Response 1</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>Response 2</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>Response 3</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>Response 4</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>Response 5</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="step-3-calculate-relative-advantages" class="level3">
+<h3 class="anchored" data-anchor-id="step-3-calculate-relative-advantages">Step 3: Calculate Relative Advantages</h3>
+<p>Calculate the mean and standard deviation of the rewards within the group.</p>
+<p><span class="math display">\[
+\mu_r = \frac{1}{G}\sum_{i=1}^{G}r_i
+\]</span></p>
+<p>Normalize each reward to obtain its advantage:</p>
+<p><span class="math display">\[
+A_i = \frac{r_i-\mu_r}{\sigma_r+\epsilon}
+\]</span></p>
+<p>The advantage indicates how well a response performed relative to the other responses in the group.</p>
+<p>In our example:</p>
+<p><span class="math display">\[
+\mu_r = 0.6
+\]</span></p>
+<p><span class="math display">\[
+\sigma_r \approx 0.49
+\]</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Response</th>
+<th style="text-align: right;">Reward</th>
+<th style="text-align: right;">Advantage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Response 1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">+0.82</td>
+</tr>
+<tr class="even">
+<td>Response 2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">−1.22</td>
+</tr>
+<tr class="odd">
+<td>Response 3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">+0.82</td>
+</tr>
+<tr class="even">
+<td>Response 4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">−1.22</td>
+</tr>
+<tr class="odd">
+<td>Response 5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">+0.82</td>
+</tr>
+</tbody>
+</table>
+<p>A positive advantage indicates above-average performance, while a negative advantage indicates below-average performance.</p>
+</section>
+<section id="step-4-update-the-model" class="level3">
+<h3 class="anchored" data-anchor-id="step-4-update-the-model">Step 4: Update the Model</h3>
+<p>Update the language model’s parameters to:</p>
+<ul>
+<li>Encourage responses with positive advantages.</li>
+<li>Discourage responses with negative advantages.</li>
+<li>Avoid excessively large changes to the policy.</li>
+</ul>
+<p>GRPO uses a PPO-style clipped objective and can include a KL-divergence penalty relative to a reference model.</p>
+</section>
+<section id="ppo-vs.-grpo" class="level3">
+<h3 class="anchored" data-anchor-id="ppo-vs.-grpo">PPO vs.&nbsp;GRPO</h3>
+<p>Standard PPO implementations typically train a separate value model (critic) to estimate expected future rewards and calculate advantages.</p>
+<p>GRPO instead estimates advantages by comparing the rewards of multiple responses to the same prompt.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>PPO</th>
+<th>GRPO</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Advantage estimation</td>
+<td>Typically uses a learned critic</td>
+<td>Uses group-relative rewards</td>
+</tr>
+<tr class="even">
+<td>Separate critic network</td>
+<td>Typically required</td>
+<td>Not required</td>
+</tr>
+<tr class="odd">
+<td>Reward function</td>
+<td>Learned or programmatic</td>
+<td>Learned or programmatic</td>
+</tr>
+<tr class="even">
+<td>Policy updates</td>
+<td>Clipped objective</td>
+<td>Clipped objective</td>
+</tr>
+<tr class="odd">
+<td>Computational overhead</td>
+<td>Additional critic</td>
+<td>Multiple sampled responses</td>
+</tr>
+</tbody>
+</table>
+<p>Eliminating the critic reduces the memory and computational overhead associated with maintaining an additional neural network, although sampling multiple responses also has a computational cost.</p>
+</section>
+</section>
+<section id="emergence-of-reasoning-behavior" class="level2">
+<h2 class="anchored" data-anchor-id="emergence-of-reasoning-behavior">Emergence of Reasoning Behavior</h2>
+<p>An interesting observation from reasoning-model research is that reinforcement learning can encourage sophisticated problem-solving behaviors without explicitly demonstrating every such behavior.</p>
+<p>These include:</p>
+<ul>
+<li>Breaking problems into smaller steps.</li>
+<li>Checking intermediate results.</li>
+<li>Revisiting earlier assumptions.</li>
+<li>Trying alternative approaches.</li>
+<li>Allocating more tokens to difficult problems.</li>
+</ul>
+<p>If these behaviors increase the probability of obtaining a reward, reinforcement learning can reinforce them.</p>
+<p>DeepSeek-R1-Zero demonstrated that substantial improvements in mathematical reasoning could be achieved by applying reinforcement learning to a pretrained model without an initial supervised reasoning fine-tuning stage.</p>
+<p>This does not mean that reasoning appears from nothing: the pretrained model already possesses capabilities that reinforcement learning can strengthen.</p>
+</section>
+<section id="evaluating-reasoning-models" class="level2">
+<h2 class="anchored" data-anchor-id="evaluating-reasoning-models">Evaluating Reasoning Models</h2>
+<p>Reasoning models are commonly evaluated on problems for which solutions can be checked automatically.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Benchmark</th>
+<th>Domain</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GSM8K</td>
+<td>Mathematics</td>
+<td>Grade-school mathematical word problems</td>
+</tr>
+<tr class="even">
+<td>AIME</td>
+<td>Mathematics</td>
+<td>Competition-level mathematics</td>
+</tr>
+<tr class="odd">
+<td>HumanEval</td>
+<td>Programming</td>
+<td>Function generation evaluated through unit tests</td>
+</tr>
+<tr class="even">
+<td>Codeforces</td>
+<td>Programming</td>
+<td>Competitive programming problems</td>
+</tr>
+<tr class="odd">
+<td>SWE-bench</td>
+<td>Software Engineering</td>
+<td>Resolving real-world software issues</td>
+</tr>
+</tbody>
+</table>
+<p>One common evaluation metric is <strong>pass@1</strong>: the probability that the model solves a problem correctly in a single sampled attempt.</p>
+<p>Another is <strong>pass@k</strong>: the probability that at least one of <span class="math inline">\(k\)</span> sampled solutions is correct.</p>
+<p>Generating multiple solutions may improve pass@k, but identifying the correct solution may itself require a reliable verifier.</p>
+</section>
+<section id="reasoning-datasets" class="level2">
+<h2 class="anchored" data-anchor-id="reasoning-datasets">Reasoning Datasets</h2>
+<p>Not necessarily. <strong>For RLVR (Reinforcement Learning with Verifiable Rewards), the chain of thought is optional.</strong> The minimum dataset structure consists of a question and a verifiable answer.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 18%">
+<col style="width: 56%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Required?</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>question</code></td>
+<td>Yes</td>
+<td>Input prompt given to the LLM</td>
+</tr>
+<tr class="even">
+<td><code>chain_of_thought</code></td>
+<td>No</td>
+<td>Demonstration of how to solve the problem</td>
+</tr>
+<tr class="odd">
+<td><code>answer</code></td>
+<td>Typically yes</td>
+<td>Ground truth used to compute the reward</td>
+</tr>
+</tbody>
+</table>
+<p>The answer column can also be replaced by a verification mechanism, such as unit tests for programming problems.</p>
+</section>
+<section id="popular-reasoning-datasets" class="level2">
+<h2 class="anchored" data-anchor-id="popular-reasoning-datasets">Popular Reasoning Datasets</h2>
+<section id="reasoning-sft-datasets" class="level3">
+<h3 class="anchored" data-anchor-id="reasoning-sft-datasets">Reasoning SFT Datasets</h3>
+<p>These datasets contain problems, intermediate reasoning traces (Chain-of-Thought), and final answers. The model learns to imitate demonstrated problem-solving strategies.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Dataset</th>
+<th style="text-align: right;">Size (approx.)</th>
+<th>Domain</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://huggingface.co/datasets/openai/gsm8k">GSM8K</a></td>
+<td style="text-align: right;">8.5K</td>
+<td>Grade-school mathematics</td>
+</tr>
+<tr class="even">
+<td><a href="https://huggingface.co/datasets/AI-MO/NuminaMath-CoT">NuminaMath-CoT</a></td>
+<td style="text-align: right;">860K</td>
+<td>Mathematical reasoning</td>
+</tr>
+<tr class="odd">
+<td><a href="https://huggingface.co/datasets/simplescaling/s1K">s1K</a></td>
+<td style="text-align: right;">1K</td>
+<td>Mathematics and science</td>
+</tr>
+<tr class="even">
+<td><a href="https://huggingface.co/datasets/GAIR/LIMO">LIMO</a></td>
+<td style="text-align: right;">817</td>
+<td>Mathematical reasoning</td>
+</tr>
+<tr class="odd">
+<td><a href="https://huggingface.co/datasets/bespokelabs/Bespoke-Stratos-17k">Bespoke-Stratos-17k</a></td>
+<td style="text-align: right;">17K</td>
+<td>Mathematics and programming</td>
+</tr>
+<tr class="even">
+<td><a href="https://huggingface.co/datasets/open-r1/OpenR1-Math-220k">OpenR1-Math-220k</a></td>
+<td style="text-align: right;">220K</td>
+<td>Mathematical reasoning</td>
+</tr>
+<tr class="odd">
+<td><a href="https://huggingface.co/datasets/open-thoughts/OpenThoughts3-1.2M">OpenThoughts3</a></td>
+<td style="text-align: right;">1.2M</td>
+<td>Mathematics, programming, and science</td>
+</tr>
+<tr class="even">
+<td><a href="https://huggingface.co/datasets/nvidia/OpenCodeReasoning">OpenCodeReasoning</a></td>
+<td style="text-align: right;">735K</td>
+<td>Programming and algorithmic reasoning</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="reasoning-rlvr-datasets" class="level3">
+<h3 class="anchored" data-anchor-id="reasoning-rlvr-datasets">Reasoning RLVR Datasets</h3>
+<p>These datasets contain problems and verifiable answers. Intermediate reasoning traces are optional, since the model generates its own reasoning during reinforcement learning.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Dataset</th>
+<th style="text-align: right;">Size (approx.)</th>
+<th>Domain</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://huggingface.co/datasets/BytedTsinghua-SIA/DAPO-Math-17k">DAPO-Math-17k</a></td>
+<td style="text-align: right;">17K</td>
+<td>Competition mathematics</td>
+</tr>
+<tr class="even">
+<td><a href="https://huggingface.co/datasets/agentica-org/DeepScaleR-Preview-Dataset">DeepScaleR</a></td>
+<td style="text-align: right;">40K</td>
+<td>Mathematical reasoning</td>
+</tr>
+<tr class="odd">
+<td><a href="https://huggingface.co/datasets/zwhe99/DeepMath-103K">DeepMath-103K</a></td>
+<td style="text-align: right;">103K</td>
+<td>Mathematical reasoning</td>
+</tr>
+<tr class="even">
+<td><a href="https://huggingface.co/datasets/SynthLabsAI/Big-Math-RL-Verified">Big-Math-RL-Verified</a></td>
+<td style="text-align: right;">250K</td>
+<td>Verifiable mathematical reasoning</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/open-thought/reasoning-gym">Reasoning Gym</a></td>
+<td style="text-align: right;">Procedurally generated</td>
+<td>Logic, arithmetic, algorithms, and puzzles</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="dataset-structure" class="level3">
+<h3 class="anchored" data-anchor-id="dataset-structure">Dataset Structure</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Training Method</th>
+<th>Input</th>
+<th>Supervision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Instruction SFT</td>
+<td>Question</td>
+<td>Response</td>
+</tr>
+<tr class="even">
+<td>Reasoning SFT</td>
+<td>Question</td>
+<td>Chain-of-Thought + Answer</td>
+</tr>
+<tr class="odd">
+<td>DPO</td>
+<td>Question</td>
+<td>Preferred Response + Rejected Response</td>
+</tr>
+<tr class="even">
+<td>RLHF (Reward Model Training)</td>
+<td>Question</td>
+<td>Preferred Response + Rejected Response</td>
+</tr>
+<tr class="odd">
+<td>RLVR</td>
+<td>Question</td>
+<td>Verifiable Answer or Verification Mechanism</td>
+</tr>
+</tbody>
+</table>
+<p>Note: These categories are not mutually exclusive. A dataset containing questions, reasoning traces, and verifiable answers can be used for both reasoning SFT and RLVR.</p>
+</section>
+</section>
+<section id="reasoning-sft-vs.-rlvr-datasets" class="level2">
+<h2 class="anchored" data-anchor-id="reasoning-sft-vs.-rlvr-datasets"><strong>Reasoning SFT vs.&nbsp;RLVR datasets</strong></h2>
+<p>Consider the same mathematical problem represented in two different training datasets.</p>
+<p><strong>Reasoning SFT dataset:</strong></p>
+<pre><code>{
+    "question": "Solve 2x + 5 = 15.",
+    "chain_of_thought": "Subtract 5 from both sides to get 2x = 10. Divide both sides by 2.",
+    "answer": "5"
+}</code></pre>
+<p><strong>RLVR dataset:</strong></p>
+<pre><code>{
+    "question": "Solve 2x + 5 = 15.",
+    "answer": "5"
+}</code></pre>
+<p>In RLVR, the model generates its own chain of thought during training.</p>
+<p><strong>Question:</strong> Solve 2x + 5 = 15.</p>
+<p>LLM generates multiple solutions</p>
+<p>Generated reasoning</p>
+<p>2x = 10<br>
+x = 5</p>
+<p>Answer: 5</p>
+<p>Reward = 1</p>
+<p>Generated reasoning</p>
+<p>2x = 20<br>
+x = 10</p>
+<p>Answer: 10</p>
+<p>Reward = 0</p>
+<p>Generated reasoning</p>
+<p>x = (15 − 5)/2<br>
+x = 5</p>
+<p>Answer: 5</p>
+<p>Reward = 1</p>
+<p>Update LLM parameters using PPO or GRPO</p>
+<p>The reward function only checks the final answer in this example. It does not explicitly evaluate the intermediate reasoning steps.</p>
+</section>
+<section id="a-real-world-example-dapo-math-17k" class="level2">
+<h2 class="anchored" data-anchor-id="a-real-world-example-dapo-math-17k"><strong>A real-world example: DAPO-Math-17k</strong></h2>
+<p>The <a href="https://huggingface.co/datasets/BytedTsinghua-SIA/DAPO-Math-17k?utm_source=chatgpt.com">DAPO-Math-17k dataset</a> contains the following columns:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>prompt</code></td>
+<td>Mathematical problem and instructions</td>
+</tr>
+<tr class="even">
+<td><code>reward_model</code></td>
+<td>Ground-truth answer and verification style</td>
+</tr>
+<tr class="odd">
+<td><code>data_source</code></td>
+<td>Source of the problem</td>
+</tr>
+<tr class="even">
+<td><code>ability</code></td>
+<td>Category of reasoning ability</td>
+</tr>
+<tr class="odd">
+<td><code>extra_info</code></td>
+<td>Additional metadata</td>
+</tr>
+</tbody>
+</table>
+<p>Notice that there is <strong>no chain-of-thought column</strong>. Despite its name, the <code>reward_model</code> field contains verification information rather than a trained neural network. </p>
+<p><a href="https://www.google.com/s2/favicons?domain=https://huggingface.co&amp;sz=32">image</a></p>
+<p>Datasets at Hugging Face+1</p>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary"><strong>Summary</strong></h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Technique</th>
+<th>What the model learns from</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pre-training</td>
+<td>Patterns in large collections of text</td>
+</tr>
+<tr class="even">
+<td>Supervised Fine-Tuning</td>
+<td>Demonstrations of desired behavior</td>
+</tr>
+<tr class="odd">
+<td>DPO</td>
+<td>Preferred and rejected responses</td>
+</tr>
+<tr class="even">
+<td>RLHF</td>
+<td>Rewards derived from human preferences</td>
+</tr>
+<tr class="odd">
+<td>RLVR</td>
+<td>Automatically verifiable outcomes</td>
+</tr>
+</tbody>
+</table>
+<p>PPO and GRPO are optimization algorithms that can be used to maximize rewards. RLHF and RLVR describe how those rewards are obtained.</p>
+<p>These approaches are complementary rather than mandatory sequential stages in every LLM training pipeline.</p>
+<p>The fundamental idea behind reasoning-oriented reinforcement learning is to reward successful problem solving without necessarily prescribing the exact sequence of tokens the model must generate.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Training method</th>
+<th>Essential dataset columns</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pre-training</td>
+<td>Text</td>
+</tr>
+<tr class="even">
+<td>Instruction SFT</td>
+<td>Question, Response</td>
+</tr>
+<tr class="odd">
+<td>Reasoning SFT</td>
+<td>Question, Chain of Thought, Answer</td>
+</tr>
+<tr class="even">
+<td>DPO</td>
+<td>Question, Preferred Response, Rejected Response</td>
+</tr>
+<tr class="odd">
+<td>RLVR</td>
+<td>Question, Verifiable Answer</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reasoning SFT teaches the model how to reason, whereas RLVR allows the model to discover reasoning strategies that lead to correct answers.</strong></p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

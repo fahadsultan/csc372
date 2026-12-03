@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Proximal Policy Optimization (PPO)</title>
+<title>Reinforcement Learning with Human Feedback (RLHF)</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -69,6 +69,35 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="style.css">
 </head>
@@ -207,7 +236,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./llms_post_overview.html">Post-Training</a></li><li class="breadcrumb-item"><a href="./preference_optimization.html">Proximal Policy Optimization (PPO)</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./llms_post_overview.html">Post-Training</a></li><li class="breadcrumb-item"><a href="./preference_optimization.html">Reinforcement Learning with Human Feedback (RLHF)</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -548,33 +577,26 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./preference_optimization.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Proximal Policy Optimization (PPO)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./llms_rlhf.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Direct Preference Optimization (DPO)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./training_overview.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Reinforcemnt Learning with Verifiable Rewards (RLVR)</span></a>
+ <span class="menu-text">Reinforcement Learning with Human Feedback (RLHF)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./reasoning.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Reasoning Models</span></a>
+ <span class="menu-text">Reasoning Models and Reinforcement Learning with Verifiable Rewards (RLVR)</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./openai_api.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><code>openAI</code> API</span></a>
-  </div>
-</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./openai_api.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Building with LLMs</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./openai_agents.html" class="sidebar-item-text sidebar-link">
@@ -593,20 +615,25 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#reward-design" id="toc-reward-design" class="nav-link active" data-scroll-target="#reward-design">Reward Design</a></li>
-  <li><a href="#policy-gradients" id="toc-policy-gradients" class="nav-link" data-scroll-target="#policy-gradients">Policy Gradients</a></li>
-  <li><a href="#preference-tuning-with-ppo-rlhf" id="toc-preference-tuning-with-ppo-rlhf" class="nav-link" data-scroll-target="#preference-tuning-with-ppo-rlhf">Preference Tuning with PPO (RLHF)</a></li>
-  <li><a href="#reasoning-with-grpo-rlvr" id="toc-reasoning-with-grpo-rlvr" class="nav-link" data-scroll-target="#reasoning-with-grpo-rlvr">Reasoning with GRPO (RLVR)</a></li>
-  <li><a href="#on-policy-distillation" id="toc-on-policy-distillation" class="nav-link" data-scroll-target="#on-policy-distillation">On-policy distillation</a></li>
+  <li><a href="#a-simple-example-the-thermostat" id="toc-a-simple-example-the-thermostat" class="nav-link active" data-scroll-target="#a-simple-example-the-thermostat">A Simple Example: The Thermostat</a></li>
+  <li><a href="#standard-rl-vs.-rlhf-for-language-models" id="toc-standard-rl-vs.-rlhf-for-language-models" class="nav-link" data-scroll-target="#standard-rl-vs.-rlhf-for-language-models">Standard RL vs.&nbsp;RLHF for Language Models</a></li>
+  <li><a href="#fine-tuning-and-regularization" id="toc-fine-tuning-and-regularization" class="nav-link" data-scroll-target="#fine-tuning-and-regularization">Fine-Tuning and Regularization</a></li>
+  <li><a href="#ppo-learn-from-rewards" id="toc-ppo-learn-from-rewards" class="nav-link" data-scroll-target="#ppo-learn-from-rewards"><strong>PPO — Learn from rewards</strong></a></li>
+  <li><a href="#dpo-learn-directly-from-preferences" id="toc-dpo-learn-directly-from-preferences" class="nav-link" data-scroll-target="#dpo-learn-directly-from-preferences"><strong>DPO — Learn directly from preferences</strong></a></li>
+  <li><a href="#ppo-vs.-dpo" id="toc-ppo-vs.-dpo" class="nav-link" data-scroll-target="#ppo-vs.-dpo"><strong>PPO vs.&nbsp;DPO</strong></a></li>
+  <li><a href="#an-intuitive-analogy" id="toc-an-intuitive-analogy" class="nav-link" data-scroll-target="#an-intuitive-analogy"><strong>An intuitive analogy</strong></a>
+  <ul class="collapse">
+  <li><a href="#how-dpo-compares-to-ppo" id="toc-how-dpo-compares-to-ppo" class="nav-link" data-scroll-target="#how-dpo-compares-to-ppo">How DPO compares to PPO</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./llms_post_overview.html">Post-Training</a></li><li class="breadcrumb-item"><a href="./preference_optimization.html">Proximal Policy Optimization (PPO)</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./llms_post_overview.html">Post-Training</a></li><li class="breadcrumb-item"><a href="./preference_optimization.html">Reinforcement Learning with Human Feedback (RLHF)</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Proximal Policy Optimization (PPO)</h1>
+<h1 class="title">Reinforcement Learning with Human Feedback (RLHF)</h1>
 </div>
 
 
@@ -623,40 +650,433 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>PPO is a reinforcement learning algorithm that improves a language model by rewarding desirable responses while preventing the model from changing too drastically in any single training step.</p>
-<p>The basic process is:</p>
+<p><img src="https://cdn.anfalmushtaq.com/static/imgs/blog/2025-02-08-deep-dive-into-llms-like-chatgpt-tldr/rl.png" width="100%" style="filter:invert(1);"></p>
+<p><br><br></p>
+<p>Once a model is trained on internet data, <strong>it still doesn’t know how to use its knowledge effectively</strong>.</p>
+<ul>
+<li><p><strong>Supervised fine-tuninsg</strong> teaches it to mimic human responses.</p></li>
+<li><p><strong>Reinforcement learning (RL)</strong> helps it improve by trial and error.</p></li>
+</ul>
+<p><img src="https://cdn.anfalmushtaq.com/static/imgs/blog/2025-02-08-deep-dive-into-llms-like-chatgpt-tldr/rl-1.png" width="100%" style="filter:invert(1);"></p>
+<p>Instead of relying on human-created datasets, RL lets the model <strong>experiment with different solutions</strong> and figure out what works best.</p>
+<p>Example Process:</p>
+<pre><code>We generated 15 solutions.
+Only 4 of them got the right answer.
+Take the top solution (each right and short).
+Train on it.
+Repeat many, many times.</code></pre>
+<p>No human is involved in this process. The model generates different solutions to the same problem, sometimes they are in millions. Then it compares them to pick the ones that reached the correct answer and then trains on the winning solutions.</p>
+<p>The pre-training and post-training processes are very well defined but the RL process is still under a lot of active research. Andrej talks about it <a href="https://x.com/karpathy/status/1885026028428681698">here</a> as well. Companies like OpenAI do a lot of research on it but it’s not public. That is why the release of DeepSeek was such a big deal. Their <a href="https://arxiv.org/pdf/2501.12948">paper</a> talks more about it. It talks very publicly about RL and FT for LLMs and how it brings out a lot of reasoning capabilities in them.</p>
+<p>An example taken from the Deepseek paper shows us that as the time passes, the model is able to use more tokens to get better at reasoning.</p>
+<p><img src="https://cdn.anfalmushtaq.com/static/imgs/blog/2025-02-08-deep-dive-into-llms-like-chatgpt-tldr/rl-2.png" width="100%" style="filter:invert(1);"></p>
+<p>You can see that the model has this “aha” moment here, it’s not something that you can explicitly teach the model through just training on a dataset. It’s something that the model has to figure out on it’s own through reinforcement learning. Pros of this technique is, the model is becoming better at reasoning but the con is it’s consuming more and more tokens to do so.</p>
+<p>One thing we can learn from the research paper on <strong><a href="https://discovery.ucl.ac.uk/id/eprint/10045895/1/agz_unformatted_nature.pdf">mastering the game of Go</a></strong> is that RL actually helps the model become better at reasoning than their human counterparts. The model isn’t just trying to imitate the human but it’s coming up with its own strategies through trial and error to win the game.</p>
+<p><img src="https://cdn.anfalmushtaq.com/static/imgs/blog/2025-02-08-deep-dive-into-llms-like-chatgpt-tldr/rl-3.png" width="100%" style="filter:invert(1);"></p>
+<p>One very unique thing noted during the AlphaGo’s game was a move called <strong><a href="https://www.youtube.com/watch?v=JNrXgpSEEIE">Move 37</a></strong>. It’s a move that was not part of the training data but the model came up with its own strategy to win the game. The researchers predicted that the chance of it being played by a human would be 1 in 10000. So you can see how the model is capable of coming up with its own strategies.</p>
+<p>RL is still heavily unexplored and there is a lot of research going on in this area. It is entirely possible if given the chance, the LLM might come up with a language of its own to express its thoughts and ideas because it discovered that it’s the best way to express its thoughts and ideas.</p>
+<p>It is very easy to exclude humans from the RL process in verifiable domains. LLMs can act as a judge for its own performance.</p>
+<p>However, in unverifiable domains, we need to include humans in the loop.</p>
+<p>For example, for a prompt <code>Write a joke about pelicans</code>, it is not very easy to find a way to automatically judge the quality of the joke. The LLM will generate the jokes without issues, but judging their quality at scale is not possible.</p>
+<p>Furthermore, including humans in this process at scale is not feasible. This is where RLHF comes in. You can read more about it in <a href="https://arxiv.org/pdf/1909.08593">this paper</a>.</p>
+<p><img src="https://cdn.anfalmushtaq.com/static/imgs/blog/2025-02-08-deep-dive-into-llms-like-chatgpt-tldr/rlhf-1.png" width="100%" style="filter:invert(1);"></p>
+<p>In order to do RLHF at scale, you basically train a separate reward model which could be a transformer without the extra layers surrounding it. You use humans to judge the rank it is giving to the responses and then you use that to train the reward model until you are satisfied with the results. Once that is done, you can use the reward model to judge the quality of the responses generated by the LLM at scale.</p>
+<p><img src="https://cdn.anfalmushtaq.com/static/imgs/blog/2025-02-08-deep-dive-into-llms-like-chatgpt-tldr/rlhf-2.png" width="100%" style="filter:invert(1);"></p>
+<p><strong>RLHF Upside</strong></p>
+<ul>
+<li>Enables RL in <strong>unverifiable domains</strong> like joke-writing or summarization.s</li>
+<li>Often improves models <strong>by reducing hallucinations</strong> and making responses more human-like.</li>
+<li>Exploits the “<strong>discriminator-generator gap</strong>”—humans find it easier to evaluate an answer than generate one.
+<ul>
+<li>Example: “Write a poem” vs.&nbsp;“Which of these 5 poems is best?”</li>
+</ul></li>
+</ul>
+<p><strong>RLHF Downside</strong></p>
+<ul>
+<li>The <strong>reward model is just a simulation of human preferences</strong>, not an actual human. This can be misleading.</li>
+<li>RL can <strong>game the system</strong>, producing adversarial examples that exploit weaknesses in the reward model.
+<ul>
+<li>Example: After 1,000 updates, the model’s “top joke about pelicans” might be complete nonsense (e.g., “the the the the the the the the”).</li>
+</ul></li>
+<li>This is known as <a href="https://en.wikipedia.org/wiki/Adversarial_machine_learning">Adversarial Machine Learning</a>. Since there are infinite ways to game the system, filtering out bad responses isn’t straightforward.</li>
+<li>To prevent this, reward model training is <strong>capped at a few hundred iterations</strong>—beyond that, models start over-optimizing and performance declines.</li>
+</ul>
+<hr>
+<p>The optimization of reinforcement learning from human feedback (RLHF) builds on top of the standard Reinforcement Learning (RL) setup.</p>
+<p>In RL,&nbsp;&nbsp;&nbsp;an <mark>agent</mark> takes <mark>actions <span class="math inline">\(a_t\)</span></mark>&nbsp;&nbsp;&nbsp;sampled from a <mark>policy <span class="math inline">\(\pi(a_t\mid s_t)\)</span></mark>&nbsp;&nbsp;&nbsp; given the <mark>state of the environment <span class="math inline">\(s_t\)</span></mark>&nbsp;&nbsp;&nbsp; to maximize <mark>reward <span class="math inline">\(r(s_t,a_t)\)</span>.</mark></p>
+<p><br></p>
+<center>
+<img src="https://rlhfbook.com/c/images/rl-dark.png" width="70%">
+</center>
+<p><br></p>
+<p>A policy <span class="math inline">\(\pi(a_t\mid s_t)\)</span> is a function that maps each state to a probability distribution over actions.</p>
+<p>Traditionally, the environment evolves according to <mark>transition (dynamics)&nbsp;&nbsp;&nbsp;<span class="math inline">\(p(s_{t+1}\mid s_t, a_t)\)</span> with an initial state distribution <span class="math inline">\(\rho_0(s_0)\)</span></mark>.</p>
+<p>Together, the policy and dynamics induce a <mak>trajectory distribution.</mak></p>
+<p>A trajectory’s overall probability is the product of:</p>
+<ul>
+<li>the initial state probability <span class="math inline">\(\rho_0(s_0)\)</span></li>
+<li>every action choice the policy makes <span class="math inline">\(\pi(a_t\mid s_t)\)</span> and</li>
+<li>every state transition the environment produces <span class="math inline">\(p(s_{t+1}\mid s_t,a_t)\)</span></li>
+</ul>
+<p><span class="math display">\[p_{\pi}(\tau)=\rho_0(s_0)\prod_{t=0}^{T-1}\pi(a_t\mid s_t)\,p(s_{t+1}\mid s_t,a_t).\]</span></p>
+<p>In the equation above, <strong><span class="math inline">\(\tau\)</span> (“tau”) is one trajectory</strong>: the full sequence of states and actions in a single episode.</p>
+<p><span class="math display">\[\tau = (s_0, a_0, s_1, a_1, \ldots, s_{T-1}, a_{T-1}, s_T)\]</span></p>
+<p>In the thermostat’s example, one trajectory could be <strong>65°F → heater on → 67°F → heater on → 70°F</strong>. Equation 1 gives <span class="math inline">\(p_\pi(\tau)\)</span>, the probability of that entire sequence under policy <span class="math inline">\(\pi\)</span>. It multiplies the probability of starting at 65°F by the probabilities of each heater choice and each resulting temperature transition.</p>
+<p>Across a finite episode with horizon <span class="math inline">\(T\)</span>, the goal of an RL agent is to solve the following optimization, where <span class="math inline">\(\gamma\)</span> is a discount factor from 0 to 1 that balances the desirability of near-term versus future rewards:</p>
+<p><span class="math display">\[\max_\pi \; \mathbb{E}_{\tau \sim p_{\pi}} \left[ \sum_{t=0}^{T-1} \gamma^t r(s_t, a_t) \right].\]</span></p>
+<p>The equation above says <strong>choose the policy that earns the highest average discounted reward over a full episode.</strong></p>
+<p><span class="math display">\[
+\max_\pi\;
+\underbrace{\mathbb E_{\tau\sim p_\pi}}_{\text{average over possible trajectories}}
+\left[
+\underbrace{\sum_{t=0}^{T-1}\gamma^t r(s_t,a_t)}_{\text{discounted reward along one trajectory}}
+\right].
+\]</span></p>
+<p>Read it from the inside out:</p>
 <ol type="1">
-<li><p>Give the language model a prompt.</p></li>
-<li><p>Let the model generate a response.</p></li>
-<li><p>Evaluate the response using a reward function or a reward model.</p></li>
-<li><p>Increase the probability of generating high-reward responses and decrease the probability of generating low-reward responses.</p></li>
-<li><p>Constrain the magnitude of the policy update to maintain training stability.</p></li>
+<li><strong>Add up the rewards along one trajectory <span class="math inline">\(\tau\)</span>.</strong> A reward at time <span class="math inline">\(t\)</span> gets multiplied by <span class="math inline">\(\gamma^t\)</span>. If <span class="math inline">\(\gamma=0.9\)</span>, a reward of 1 now counts as 1, next step as 0.9, and two steps later as 0.81.</li>
+<li><strong>Take the average over possible trajectories.</strong> Equation 1 tells you how likely each trajectory is under policy <span class="math inline">\(\pi\)</span>. More likely trajectories count more in the average.</li>
+<li><strong>Find the policy <span class="math inline">\(\pi\)</span> with the highest average.</strong> Changing the policy changes which trajectories are likely.</li>
 </ol>
-<p><strong>Prompt -&gt; Language Model -&gt; Response -&gt; Reward Function -&gt; Policy Update</strong></p>
-<p>The key innovation of PPO is clipping: it limits the incentive to make excessively large changes to the probability of an action during a policy update.</p>
-<p>For example, suppose the model generates a good response that initially has a low probability. PPO encourages the model to increase that probability gradually rather than making a drastic update based on a single positive experience.</p>
-<p>Think of PPO as gradient-based optimization with a mechanism that encourages the model to improve without becoming unstable.</p>
-<section id="reward-design" class="level2">
-<h2 class="anchored" data-anchor-id="reward-design">Reward Design</h2>
-<p>Reward design is a crucial aspect of reinforcement learning, as it defines the objectives and incentives for the agent. A well-designed reward function can guide the agent towards desired behaviors, while a poorly designed one can lead to unintended consequences.</p>
-<p>An example of reward design using metrics is to use a combination of BLEU score, ROUGE score, and human evaluation to assess the quality of generated text. The reward function could be a weighted sum of these metrics, where higher scores indicate better performance.</p>
-<p>BLEU score here measures the overlap between the generated text and reference text, while ROUGE score evaluates the recall of n-grams in the generated text.</p>
-</section>
-<section id="policy-gradients" class="level2">
-<h2 class="anchored" data-anchor-id="policy-gradients">Policy Gradients</h2>
-<p>Policy in the context of reinforcement learning refers to the strategy that an agent uses to determine its actions based on the current state. It can be represented as a probability distribution over actions given states.</p>
-<p>Policy gradients are a class of reinforcement learning algorithms that optimize the policy directly by estimating the gradient of the expected reward with respect to the policy parameters. The basic idea is to adjust the policy parameters in the direction that increases the expected reward.</p>
-</section>
-<section id="preference-tuning-with-ppo-rlhf" class="level2">
-<h2 class="anchored" data-anchor-id="preference-tuning-with-ppo-rlhf">Preference Tuning with PPO (RLHF)</h2>
-</section>
-<section id="reasoning-with-grpo-rlvr" class="level2">
-<h2 class="anchored" data-anchor-id="reasoning-with-grpo-rlvr">Reasoning with GRPO (RLVR)</h2>
-</section>
-<section id="on-policy-distillation" class="level2">
-<h2 class="anchored" data-anchor-id="on-policy-distillation">On-policy distillation</h2>
+<p>In the thermostat example, turning on the heater might earn <strong>zero reward right now</strong> because the room is still cold. It can still be the best action because it makes future temperatures near the target more likely. The equation above captures that delayed payoff.</p>
+<p>The expected return for a given policy is often denoted <span class="math inline">\(J(\pi)\)</span>, with the optimal value written <span class="math inline">\(J^* = \max_\pi J(\pi)\)</span>.</p>
+<p>For continuing tasks, one often takes <span class="math inline">\(T\to\infty\)</span> and relies on discounting (<span class="math inline">\(\gamma&lt;1\)</span>) to keep the objective well-defined.</p>
+<p>The early policies that evolved into modern literature on RLHF were in what is called deep reinforcement learning – when a neural network is used to learn said function.</p>
+<section id="a-simple-example-the-thermostat" class="level3">
+<h3 class="anchored" data-anchor-id="a-simple-example-the-thermostat">A Simple Example: The Thermostat</h3>
+<p>To build a basic intuition for what RL does, consider a thermostat trying to keep a room at a target temperature of 70<span class="math inline">\(^\circ\)</span>F.</p>
+<p>In RL, the agent starts with no knowledge of the task and must discover a good policy through trial and error. The thermostat example has the following components:</p>
+<ul>
+<li><p><strong>State (<span class="math inline">\(s_t\)</span>)</strong>: the current room temperature, e.g.&nbsp;65<span class="math inline">\(^\circ\)</span>F.</p></li>
+<li><p><strong>Action (<span class="math inline">\(a_t\)</span>)</strong>: turn the heater on or off.</p></li>
+<li><p><strong>Reward (<span class="math inline">\(r\)</span>)</strong>: +1 when the temperature is within 2<span class="math inline">\(^\circ\)</span> of the target, 0 otherwise.</p></li>
+<li><p><strong>Policy (<span class="math inline">\(\pi\)</span>)</strong>: the rule that decides whether to turn the heater on or off given the current temperature. Here is one policy the thermostat might learn, which may not be optimal depending on the exact transition dynamics of the environment:</p></li>
+</ul>
+<p><span class="math display">\[\pi(a_t = \text{on} \mid s_t) = \begin{cases} 1 &amp; \text{if } s_t &lt; 70^{\circ}\text{F} \\ 0 &amp; \text{otherwise} \end{cases}\]</span></p>
+<ul>
+<li><strong>Transition</strong>: the room warms when the heater is on and cools when it is off. The agent influences these dynamics through its actions, but the underlying physics – how fast the room heats or cools – are outside its control.</li>
+</ul>
+<p><img src="https://rlhfbook.com/c/images/thermostat_equation-dark.png" width="100%"></p>
+<p>Initially, the thermostat’s policy is essentially random – it flips the heater on and off with no regard for the current temperature, and the room’s temperature swings wildly.</p>
+<p>Over many episodes of trial and error, the agent discovers that turning the heater on when the room is cold and off when it is warm leads to more reward, and gradually converges on a sensible policy.</p>
+<p>This is the core RL loop: observe a state, choose an action, receive a reward, and update the policy to get more reward over time.</p>
+<hr>
+<!-- 
+
+### Classic RL Example: CartPole
+
+For a richer example with continuous dynamics, consider the classic *CartPole* (inverted pendulum) control task, which appears in many RL textbooks, courses, and even research papers.
+Whereas the thermostat had a single state variable and a binary action, CartPole involves four continuous state variables and physics-based transitions -- making it a standard benchmark for RL algorithms.
+
+<center><img src="https://rlhfbook.com/c/images/cartpole-dark.png" width="70%"></center>
+
+- **State ($s_t$)**: the cart position/velocity and pole angle/angular velocity:
+
+  $$s_t = (x_t,\,\dot{x}_t,\,\theta_t,\,\dot{\theta}_t).$$ {#eq:cartpole_state}
+
+- **Action ($a_t$)**: apply a left/right horizontal force to the cart, e.g. $a_t \in \{-F, +F\}$.
+
+- **Reward ($r$)**: a simple reward is $r_t = 1$ each step the pole remains balanced and the cart stays on the track (e.g. $|x_t| \le 2.4$ and $|\theta_t| \le 12^\circ$), and the episode terminates when either bound is violated.
+
+- **Dynamics / transition ($p(s_{t+1}\mid s_t,a_t)$)**: in many environments the dynamics are deterministic (so $p$ is a point mass) and can be written as $s_{t+1} = f(s_t,a_t)$ via Euler integration with step size $\Delta t$. A standard simplified CartPole update uses the constants cart mass $m_c$, pole mass $m_p$, pole half-length $l$, and gravity $g$ ($\alpha$ is a mass-normalized intermediate with acceleration units):
+
+$$\alpha = \frac{a_t + m_p l\,\dot{\theta}_t^2\sin\theta_t}{m_c + m_p}$$ 
+
+$$\ddot{\theta}_t = \frac{g\sin\theta_t - \cos\theta_t\,\alpha}{l\left(\tfrac{4}{3} - \frac{m_p\cos^2\theta_t}{m_c + m_p}\right)}$$ 
+
+$$\ddot{x}_t = \alpha - \frac{m_p l\,\ddot{\theta}_t\cos\theta_t}{m_c + m_p}$$ 
+
+$$x_{t+1}=x_t+\Delta t\,\dot{x}_t,\quad \dot{x}_{t+1}=\dot{x}_t+\Delta t\,\ddot{x}_t,$$ 
 
 
+$$\theta_{t+1}=\theta_t+\Delta t\,\dot{\theta}_t,\quad \dot{\theta}_{t+1}=\dot{\theta}_t+\Delta t\,\ddot{\theta}_t.$$ 
+
+This is a concrete instance of the general setup above: the policy chooses $a_t$, the transition function advances the state, and the reward is accumulated over the episode. -->
+</section>
+<section id="standard-rl-vs.-rlhf-for-language-models" class="level3">
+<h3 class="anchored" data-anchor-id="standard-rl-vs.-rlhf-for-language-models">Standard RL vs.&nbsp;RLHF for Language Models</h3>
+<p>The RL formulation for RLHF is seen as a less open-ended problem, where a few key pieces of RL are set to specific definitions in order to accommodate language models.</p>
+<p>There are multiple core changes from the standard RL setup to that of RLHF:</p>
+<ol type="1">
+<li><p><strong>Switching from a reward function to a reward model.</strong></p>
+<p>In RLHF, a learned model of human preferences, <span class="math inline">\(r_\theta(s_t, a_t)\)</span> is used instead of an environmental reward function.</p>
+<p>This gives the designer a substantial increase in the flexibility of the approach and control over the final results, but at the cost of implementation complexity.</p>
+<p>In standard RL, the reward is seen as a static piece of the environment that cannot be changed or manipulated by the person designing the learning agent.</p></li>
+<li><p><strong>No state transitions exist.</strong></p>
+<p>In the standard RLHF setup, the prompt is fixed and the model’s completion does not define the next prompt.</p>
+<p>In RLHF, the initial states for the domain are prompts sampled from a training dataset and the “action” is the completion to said prompt.</p>
+<p>The combination of one prompt and one completion constitutes a complete episode or rollout, which would be many repeated state-action, state-action chains in classical RL problems.</p></li>
+<li><p><strong>Response-level rewards and no discounting.</strong></p>
+<p>RLHF attribution of reward is done for an entire sequence of actions, composed of multiple generated tokens, rather than in a fine-grained manner (this single-step structure is sometimes called a bandit problem in the RL literature).</p>
+<p>To help the RL algorithms for RLHF see every token as part of the same action, implementations usually use a discount factor of <span class="math inline">\(\gamma = 1\)</span> (no discounting), unlike standard RL where <span class="math inline">\(\gamma &lt; 1\)</span> balances short-term and long-term reward across many sequential decisions.</p></li>
+</ol>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Aspect</th>
+<th>Standard RL</th>
+<th>RLHF (language models)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Policy</td>
+<td>Learned from scratch (random init)</td>
+<td>Fine-tuned from a pretrained language model</td>
+</tr>
+<tr class="even">
+<td>Reward signal</td>
+<td>Environment reward function <span class="math inline">\(r(s_t,a_t)\)</span></td>
+<td>Learned reward / preference model <span class="math inline">\(r_\theta(x,y)\)</span> (prompt <span class="math inline">\(x\)</span>, completion <span class="math inline">\(y\)</span>)</td>
+</tr>
+<tr class="odd">
+<td>State transition</td>
+<td>Yes: dynamics <span class="math inline">\(p(s_{t+1}\mid s_t,a_t)\)</span></td>
+<td>Typically no: prompts <span class="math inline">\(x\)</span> sampled from a dataset; the completion does not define the next prompt</td>
+</tr>
+<tr class="even">
+<td>Action</td>
+<td>Single environment action <span class="math inline">\(a_t\)</span></td>
+<td>A completion <span class="math inline">\(y\)</span> (a sequence of tokens) sampled from <span class="math inline">\(\pi_\theta(\cdot\mid x)\)</span></td>
+</tr>
+<tr class="odd">
+<td>Reward granularity</td>
+<td>Often per-step / fine-grained</td>
+<td>Usually response-level (bandit-style) over the full completion, usually no discounting (<span class="math inline">\(\gamma = 1\)</span>)</td>
+</tr>
+<tr class="even">
+<td>Horizon</td>
+<td>Multi-step episode (<span class="math inline">\(T&gt;1\)</span>)</td>
+<td>Often single-step (<span class="math inline">\(T=1\)</span>), though multi-turn can be modeled as longer-horizon</td>
+</tr>
+</tbody>
+</table>
+<p>Given the single-turn nature of the problem, the optimization can be re-written without the time horizon and discount factor (and with an explicit reward model):</p>
+<p><span class="math display">\[\max_\pi \; \mathbb{E}_{\tau \sim \pi} \left[r_\theta(s_t, a_t) \right]\]</span></p>
+<p>In many ways, the result is that while RLHF is heavily inspired by RL optimizers and problem formulations, the actual implementation is very distinct from traditional RL.</p>
+<p><img src="https://rlhfbook.com/c/images/rlhf-dark.png" width="100%"></p>
+</section>
+<section id="fine-tuning-and-regularization" class="level3">
+<h3 class="anchored" data-anchor-id="fine-tuning-and-regularization">Fine-Tuning and Regularization</h3>
+<p>In traditional RL problems, the agent must learn from a randomly initialized policy, but with RLHF, we start from a strong pretrained base model with many initial capabilities.</p>
+<p>This strong prior for RLHF induces a need to prevent the optimization from drifting too far from the initial policy.</p>
+<p>In order to succeed in a fine-tuning regime, RLHF techniques employ multiple types of regularization to control the optimization.</p>
+<p>The goal is to allow the reward maximization to still occur without the model succumbing to over-optimization, as discussed in Chapter 14.</p>
+<p>The most common change to the optimization function is to add a KL divergence penalty on the distance between the current RLHF policy and the starting point of the optimization. The <span class="math inline">\(\beta\)</span> hyperparameter set when training the model controls the strength of this constraint – a larger <span class="math inline">\(\beta\)</span> keeps the model closer to its starting point, while a smaller <span class="math inline">\(\beta\)</span> gives the optimizer more freedom to chase reward:</p>
+<p><span class="math display">\[\max_\pi \; \mathbb{E}_{\tau \sim \pi} \left[r_\theta(s_t, a_t)\right] - \beta  \mathcal{D}_{\text{KL}}(\pi(\cdot|s_t) \| \pi_{\text{ref}}(\cdot|s_t))\]</span></p>
+<p>Within this formulation, a lot of study into RLHF training goes into understanding how to spend a certain “KL budget” as measured by a distance from the initial model. For more details, see Chapter 15 on Regularization.</p>
+<p>Equation 11 says <strong>make the model’s answers score better while keeping its behavior close to the model you started with.</strong></p>
+<p><span class="math display">\[
+\max_\pi \left[
+\underbrace{\mathbb E_{\tau\sim\pi}[r_\theta(s_t,a_t)]}_{\text{average reward}}
+-
+\underbrace{\beta\,D_{\mathrm{KL}}\!\left(
+\pi(\cdot\mid s_t)\,\|\,\pi_{\mathrm{ref}}(\cdot\mid s_t)
+\right)}_{\text{penalty for changing the response probabilities}}
+\right]
+\]</span></p>
+<ul>
+<li><p><strong>Average reward.</strong> Given a prompt <span class="math inline">\(s_t\)</span>, the current model <span class="math inline">\(\pi\)</span> samples a response <span class="math inline">\(a_t\)</span>. The reward model <span class="math inline">\(r_\theta\)</span> scores it. In this single-turn setup, you can think of a rollout <span class="math inline">\(\tau\)</span> as one prompt and its sampled response.</p></li>
+<li><p><strong>KL penalty.</strong> For that same prompt, compare the current model’s distribution over possible responses with the frozen reference model’s distribution. In the setup we’ve been discussing, the reference is a copy of the model right after SFT. The penalty is zero when the distributions match.</p></li>
+<li><p><strong>()</strong> sets how much that change costs. A larger () makes the model give up more reward to stay close to its starting behavior.</p></li>
+</ul>
+<p>For example, suppose a policy change raises the average reward by <strong>0.2</strong> and increases the weighted KL penalty by <strong>0.3</strong>. The objective goes <strong>down by 0.1</strong>. Equation 11 favors changes whose reward gains are worth the drift they introduce. <a href="https://rlhfbook.com/c/03-training-overview#fine-tuning-and-regularization">Equation 11 in the RLHF book</a></p>
+<p>Both <strong>PPO (Proximal Policy Optimization)</strong> and <strong>DPO (Direct Preference Optimization)</strong> are methods used during LLM post-training to improve the quality of a model’s responses, often after supervised fine-tuning (SFT).</p>
+<p>The main difference is how they learn from feedback.</p>
+</section>
+<section id="ppo-learn-from-rewards" class="level2">
+<h2 class="anchored" data-anchor-id="ppo-learn-from-rewards"><strong>PPO — Learn from rewards</strong></h2>
+<ol type="1">
+<li>Suppose we ask an LLM: <em>Why is the sky blue?</em></li>
+<li>LLM generates a response “Because air molecules scatter blue light more strongly than red light.”</li>
+<li>Reward model evaluates the response -&gt; <strong>+0.9</strong> Reward score (illustrative)</li>
+<li>Update the LLM to favor high-reward behavior</li>
+</ol>
+<p>The LLM generates responses, receives numerical rewards, and learns to generate responses that maximize its expected reward.</p>
+<p>The <strong>proximal</strong> part means that the algorithm tries to prevent excessively large changes to the model’s policy during each update, keeping training stable.</p>
+<p>In PPO, the reward model is typically another neural network with its own learnable parameters.</p>
+<p>It often uses the same Transformer architecture as the LLM, but with a different output layer.</p>
+<ul>
+<li><p>Language Model: Input tokens → Transformer <span class="math inline">\(\theta\)</span> → Linear + Softmax → Probability distribution over vocabulary</p></li>
+<li><p>Reward Model: Prompt + Response → Transformer <span class="math inline">\(\phi\)</span> → Linear + Sigmoid → Scalar reward score</p></li>
+</ul>
+<p>The reward model is trained using human preference data consisting of triplets: $ (x,y_w,y_l) $</p>
+<p>where <span class="math inline">\(x\)</span> is the prompt, <span class="math inline">\(y_w\)</span> is the preferred response, and <span class="math inline">\(y_l\)</span> is the rejected response.</p>
+<p>For example:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Prompt</th>
+<th style="text-align: center;">Response</th>
+<th style="text-align: center;">Human preference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">What is 2 + 2?</td>
+<td style="text-align: center;">The answer is 4</td>
+<td style="text-align: center;">Preferred</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">What is 2 + 2?</td>
+<td style="text-align: center;">The answer is 5</td>
+<td style="text-align: center;">Rejected</td>
+</tr>
+</tbody>
+</table>
+<p>The reward model learns to assign a higher score to the preferred response:</p>
+<p><span class="math display">\[
+R_\phi(x,y_w)&gt;R_\phi(x,y_l)
+\]</span></p>
+<p>This is accomplished through backpropagation using a preference-based loss function.</p>
+<p>During PPO, the reward model’s parameters () are typically frozen, while the LLM’s parameters () are updated.</p>
+<p>This is precisely what DPO simplifies: it uses the human preference dataset to optimize the LLM directly, eliminating the need to explicitly train a separate reward model.</p>
+<p>In RLVR, on the other hand, the reward mechanism does not necessarily need to be a neural network at all. It could simply be a Python function that checks a mathematical answer or runs unit tests.</p>
+</section>
+<section id="dpo-learn-directly-from-preferences" class="level2">
+<h2 class="anchored" data-anchor-id="dpo-learn-directly-from-preferences"><strong>DPO — Learn directly from preferences</strong></h2>
+<p>Instead of assigning numerical rewards, we provide the model with pairs of responses and indicate which one is preferred.</p>
+<p>Prompt: Why is the sky blue?</p>
+<p> Preferred response</p>
+<p>“Because air molecules scatter blue light more strongly than red light.”</p>
+<p> Rejected response</p>
+<p>“Because the sky reflects the color of the ocean.”</p>
+<p>Favor the preferred response</p>
+<p>Disfavor the rejected response</p>
+<p>Update the LLM directly</p>
+<p>DPO learns to favor preferred responses over rejected responses, relative to a reference model, without explicitly training a separate reward model or running a conventional RL loop.</p>
+</section>
+<section id="ppo-vs.-dpo" class="level2">
+<h2 class="anchored" data-anchor-id="ppo-vs.-dpo"><strong>PPO vs.&nbsp;DPO</strong></h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 27%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>PPO</th>
+<th>DPO</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Feedback</td>
+<td>Numerical rewards</td>
+<td>Pairwise preferences</td>
+</tr>
+<tr class="even">
+<td>Separate reward model</td>
+<td>Typically in RLHF</td>
+<td>Not required</td>
+</tr>
+<tr class="odd">
+<td>Generates new responses during training</td>
+<td>Yes</td>
+<td>Typically no</td>
+</tr>
+<tr class="even">
+<td>Training approach</td>
+<td>Reinforcement learning</td>
+<td>Direct preference optimization</td>
+</tr>
+<tr class="odd">
+<td>Implementation</td>
+<td>More complex</td>
+<td>Simpler</td>
+</tr>
+<tr class="even">
+<td>Training data</td>
+<td>Prompts and a reward mechanism</td>
+<td>Prompts, preferred and rejected responses</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="an-intuitive-analogy" class="level2">
+<h2 class="anchored" data-anchor-id="an-intuitive-analogy"><strong>An intuitive analogy</strong></h2>
+<p>Imagine teaching a student to write better essays.</p>
+<ul>
+<li><strong>SFT:</strong> Show the student examples of good essays to imitate.</li>
+<li><strong>PPO:</strong> Ask the student to write essays, grade them, and have the student learn to maximize their grades.</li>
+<li><strong>DPO:</strong> Show the student two essays and tell them which one is better.</li>
+</ul>
+<p><strong>PPO learns from scores; DPO learns directly from comparisons.</strong></p>
+<p>PPO and DPO are generally alternative approaches to post-training rather than two mandatory consecutive stages.</p>
+<!-- ### Proximal Policy Optimization (PPO)
+
+Equation 11 sets the goal: **earn higher reward while staying close to the reference model.** Proximal Policy Optimization (PPO) is one algorithm for taking steps toward that goal. The **policy** is the language model’s distribution over the next token, given the prompt and the tokens generated so far. **Proximal** means each update is encouraged to stay close to the policy that generated the training samples.
+
+1. **Generate responses and score them.** The current model generates answers to a batch of prompts. Each generated answer is a **rollout**. In RLHF, the reward model scores the answers, and the KL penalty from Equation 11 accounts for drift from the frozen reference model.
+2. **Estimate the advantage.** The **advantage** measures how much better or worse a sampled choice turned out than expected. PPO typically uses a **value model**, sometimes called a *critic*, to estimate the expected future return from a given prefix. A positive advantage tells PPO to make the sampled token more likely. A negative advantage tells it to make that token less likely.
+3. **Update the policy with clipping.** PPO computes a probability ratio for each sampled token $a_t$ in context $s_t$  :
+   $$
+   r_t=\frac{\pi_{\text{new}}(a_t\mid s_t)}{\pi_{\text{old}}(a_t\mid s_t)}.
+   $$
+   A ratio of \(1.2\) means the token is now 20% more likely in that context. PPO uses a **clipped objective** to stop giving extra credit for pushing a probability too far in the direction suggested by the advantage. For example, with a clipping setting of \(0.2\), increasing the ratio above \(1.2\) earns no extra credit for a positive-advantage token.
+
+The two comparisons operate on different timescales. **Equation 11’s KL penalty** compares the current policy with the **frozen SFT checkpoint** throughout training. **PPO’s ratio** compares it with the **recent policy that generated the current batch**. The first discourages cumulative drift from the starting model. The second discourages overly aggressive updates on one batch.
+
+### Direct Preference Optimization (DPO)
+
+**Direct Preference Optimization (DPO)** teaches a language model from pairs of answers to the same prompt. Each pair has a **chosen response**, the answer a reviewer preferred, and a **rejected response**, the other answer. *Direct* means the preference pair is used to update the language model itself, without training a separate reward model or running a reinforcement learning loop.
+
+Equation 11 balances two goals: earn higher reward and stay close to a reference model. The DPO derivation uses that objective to express the **implied reward difference** between two answers in terms of probabilities the language model already assigns. For a prompt \(x\), DPO computes this margin:
+
+$$
+\beta\left[
+\underbrace{\log\frac{\pi(y_{\text{chosen}}\mid x)}
+{\pi_{\text{ref}}(y_{\text{chosen}}\mid x)}}_{\text{change in log-probability for the chosen answer}}
+-
+\underbrace{\log\frac{\pi(y_{\text{rejected}}\mid x)}
+{\pi_{\text{ref}}(y_{\text{rejected}}\mid x)}}_{\text{change in log-probability for the rejected answer}}
+\right].
+$$
+
+Here \(\pi\) is the model being trained and \(\pi_{\text{ref}}\) is the frozen reference, typically the SFT checkpoint. The probabilities are for **whole answers**. DPO applies a sigmoid to the margin to predict the probability that a reviewer prefers the chosen answer. If the current model matches the reference, the margin is zero and the prediction is 50%. Training pushes that prediction higher by shifting the relative odds toward the chosen answer. -->
+<section id="how-dpo-compares-to-ppo" class="level3">
+<h3 class="anchored" data-anchor-id="how-dpo-compares-to-ppo">How DPO compares to PPO</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>PPO-based RLHF</th>
+<th>Standard DPO</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>How it uses human preferences</strong></td>
+<td>Trains a reward model on preference data, then uses that model to score fresh responses.</td>
+<td>Uses chosen–rejected pairs directly in the training loss.</td>
+</tr>
+<tr class="even">
+<td><strong>What guides the update</strong></td>
+<td>The <strong>advantage</strong> estimates how much better or worse a sampled choice did than expected.</td>
+<td>The <strong>preference margin</strong> measures how far the model has shifted toward the chosen answer relative to the reference.</td>
+</tr>
+<tr class="odd">
+<td><strong>What the probability ratio compares</strong></td>
+<td>The updated policy with the <strong>recent policy that generated the batch</strong>, typically for each token. Equation 11 supplies a separate KL penalty against the frozen reference.</td>
+<td>The current policy with the <strong>frozen reference</strong>, for each whole answer in the pair.</td>
+</tr>
+</tbody>
+</table>
+<p>Imagine reviewers prefer a one-sentence explanation of overfitting to a three-paragraph answer. With <strong>PPO-based RLHF</strong>, that judgment helps train a scorer, and PPO uses the scorer’s feedback on new explanations. With <strong>DPO</strong>, that pair directly trains the language model to favor the one-sentence answer more strongly relative to the reference.</p>
+
+
+</section>
 </section>
 
 </main> <!-- /main -->
